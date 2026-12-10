@@ -68,20 +68,20 @@ python3 -m http.server 8080
 
 ## 3. 배포 전에 바꿀 값
 
-현재 배포 도메인은 `https://stycd1104-tech.github.io/halle-malle` (GitHub Pages, 저장소 `stycd1104-tech/halle-malle`의 `main` 브랜치 루트), 메일은 `contact@example.com`입니다.
+현재 배포 도메인은 `https://stycd1104-tech.github.io/halla-malla` (GitHub Pages, 저장소 `stycd1104-tech/halla-malla`의 `main` 브랜치 루트), 메일은 `contact@example.com`입니다.
 
 | 대상 | 파일 | 찾을 문자열 |
 |---|---|---|
 | 사이트 주소 | `js/config.js` | `SITE_URL` |
-| canonical·OG·twitter·JSON-LD | `index.html`, `guides.html`, `about.html`, `privacy.html`, `terms.html`, `contact.html` | `https://stycd1104-tech.github.io/halle-malle` |
-| robots 경로 | `robots.txt` | `Allow:` / `Disallow:` 줄 (`/halle-malle/…`) |
+| canonical·OG·twitter·JSON-LD | `index.html`, `guides.html`, `about.html`, `privacy.html`, `terms.html`, `contact.html` | `https://stycd1104-tech.github.io/halla-malla` |
+| robots 경로 | `robots.txt` | `Allow:` / `Disallow:` 줄 (`/halla-malla/…`) |
 | 사이트맵 | `sitemap.xml` | 위와 동일 |
 | robots | `robots.txt` | `Sitemap:` 줄 |
 | 문의 메일 | `contact.html`, `privacy.html`, `terms.html`, `js/config.js` | `contact@example.com` |
 
 빠른 일괄 치환:
 ```bash
-grep -rl "stycd1104-tech.github.io/halle-malle" . | xargs sed -i 's|stycd1104-tech.github.io/halle-malle|내도메인.com|g'
+grep -rl "stycd1104-tech.github.io/halla-malla" . | xargs sed -i 's|stycd1104-tech.github.io/halla-malla|내도메인.com|g'
 grep -rl "contact@example.com" . | xargs sed -i 's|contact@example.com|내이메일@내도메인.com|g'
 ```
 

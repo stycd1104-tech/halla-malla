@@ -1,7 +1,7 @@
 User-agent: *
-Allow: /halle-malle/
+Allow: /halla-malla/
 
 # 검색 결과에 노출할 필요가 없는 페이지
-Disallow: /halle-malle/404.html
+Disallow: /halla-malla/404.html
 
-Sitemap: https://stycd1104-tech.github.io/halle-malle/sitemap.xml
+Sitemap: https://stycd1104-tech.github.io/halla-malla/sitemap.xml
