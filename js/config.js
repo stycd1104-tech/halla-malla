@@ -4,7 +4,7 @@
    ============================================================ */
 window.HALLE_CONFIG = {
   SITE_NAME: '할래말래',
-  SITE_URL: 'https://stycd1104-tech.github.io/halla-malla',   // 배포 후 실제 도메인으로 바꾸세요
+  SITE_URL: 'https://halla-malla.vercel.app',   // 배포 후 실제 도메인으로 바꾸세요
   CONTACT_EMAIL: 'contact@example.com',         // 운영자 문의 이메일
 
   /* ---------- 카카오 로컬 API (선택) ----------

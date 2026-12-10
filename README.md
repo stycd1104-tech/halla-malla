@@ -42,10 +42,11 @@ halle-malle/
 
 빌드 명령이 없습니다. 폴더를 그대로 올리면 됩니다.
 
-**Vercel**
-1. <https://vercel.com/new> → 프로젝트 Import(또는 폴더 드래그).
+**Vercel** (현재 배포 방식)
+1. <https://vercel.com/new> → GitHub 저장소 `stycd1104-tech/halla-malla` Import(또는 폴더 드래그).
 2. Framework Preset: **Other**, Build Command: 비움, Output Directory: `.`
 3. 배포 후 나온 도메인을 3장의 값에 반영.
+4. GitHub 연동 상태에서는 `main` 브랜치에 푸시할 때마다 자동으로 재배포됩니다.
 
 **Cloudflare Pages**
 1. *Workers & Pages → Create → Pages → Upload assets* 로 폴더 업로드.
@@ -68,20 +69,20 @@ python3 -m http.server 8080
 
 ## 3. 배포 전에 바꿀 값
 
-현재 배포 도메인은 `https://stycd1104-tech.github.io/halla-malla` (GitHub Pages, 저장소 `stycd1104-tech/halla-malla`의 `main` 브랜치 루트), 메일은 `contact@example.com`입니다.
+현재 배포 도메인은 `https://halla-malla.vercel.app` (Vercel, 저장소 `stycd1104-tech/halla-malla`의 `main` 브랜치 연동 · 루트 도메인 배포), 메일은 `contact@example.com`입니다.
 
 | 대상 | 파일 | 찾을 문자열 |
 |---|---|---|
 | 사이트 주소 | `js/config.js` | `SITE_URL` |
-| canonical·OG·twitter·JSON-LD | `index.html`, `guides.html`, `about.html`, `privacy.html`, `terms.html`, `contact.html` | `https://stycd1104-tech.github.io/halla-malla` |
-| robots 경로 | `robots.txt` | `Allow:` / `Disallow:` 줄 (`/halla-malla/…`) |
+| canonical·OG·twitter·JSON-LD | `index.html`, `guides.html`, `about.html`, `privacy.html`, `terms.html`, `contact.html` | `https://halla-malla.vercel.app` |
+| robots 경로 | `robots.txt` | `Allow:` / `Disallow:` 줄 (`/`, `/404.html`) |
 | 사이트맵 | `sitemap.xml` | 위와 동일 |
 | robots | `robots.txt` | `Sitemap:` 줄 |
 | 문의 메일 | `contact.html`, `privacy.html`, `terms.html`, `js/config.js` | `contact@example.com` |
 
 빠른 일괄 치환:
 ```bash
-grep -rl "stycd1104-tech.github.io/halla-malla" . | xargs sed -i 's|stycd1104-tech.github.io/halla-malla|내도메인.com|g'
+grep -rl "halla-malla.vercel.app" . | xargs sed -i 's|halla-malla.vercel.app|내도메인.com|g'
 grep -rl "contact@example.com" . | xargs sed -i 's|contact@example.com|내이메일@내도메인.com|g'
 ```
 
