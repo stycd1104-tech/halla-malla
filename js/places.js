@@ -495,7 +495,7 @@
             measure(places, center);
             /* 실제로 담긴 장소 기준으로 반경을 다시 계산합니다
                (프리셋 지역을 직접 고른 경우엔 1km 그대로) */
-            span = Math.max(span, fitSpan(places, steps, MIN));
+            span = fitSpan(places, steps, MIN);
             places = within(places, span);
             sources = countSources(places);
             presetRegion = target;
