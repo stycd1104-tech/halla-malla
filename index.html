@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>할래말래 — 내 주변 1km, 카페 말고 놀거리 추천</title>
+<meta name="description" content="지금 내 주변 1km에서 카페 말고 당장 할 만한 놀거리를 한 장씩 골라 드립니다. 비 오면 실내, 밤이면 지금 열린 곳만. 할래/말래로 넘기고 바로 길찾기까지.">
+<meta name="keywords" content="놀거리 추천, 실내 놀거리, 데이트 코스, 혼자 놀기, 비 오는 날 갈 곳, 주변 놀거리, 방탈출, 보드게임카페, 코인노래방">
+<link rel="canonical" href="https://stycd1104-tech.github.io/halle-malle/">
+<meta name="theme-color" content="#fff8ec">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<!-- Open Graph / 공유 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="할래말래">
+<meta property="og:title" content="할래말래 — 내 주변 1km, 카페 말고 놀거리">
+<meta property="og:description" content="지금 내 주변에서 당장 할 만한 놀거리를 한 장씩. 비 오면 실내, 밤이면 지금 열린 곳만 골라 드려요.">
+<meta property="og:image" content="https://stycd1104-tech.github.io/halle-malle/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://stycd1104-tech.github.io/halle-malle/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="할래말래 — 내 주변 1km, 카페 말고 놀거리">
+<meta name="twitter:description" content="할래? 말래? 한 장씩 넘기면 오늘 갈 곳이 정해져요.">
+<meta name="twitter:image" content="https://stycd1104-tech.github.io/halle-malle/assets/og-image.png">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "할래말래",
+      "url": "https://stycd1104-tech.github.io/halle-malle/",
+      "inLanguage": "ko-KR"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "할래말래 — 주변 놀거리 추천",
+      "url": "https://stycd1104-tech.github.io/halle-malle/",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "현재 위치 반경 1km 안에서 카페를 제외한 놀거리·액티비티를 날씨와 시간, 동행 상황에 맞춰 카드로 추천하는 무료 웹 서비스입니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "위치 정보가 서버에 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 위치는 브라우저에서 거리 계산에만 쓰고 운영자의 서버로 보내거나 저장하지 않습니다. 장소 검색을 위해 좌표가 날씨·지도 서비스(Open-Meteo, OpenStreetMap, 카카오)로 전달될 수 있으며, 이는 개인정보처리방침에 적혀 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "카페나 맛집은 왜 안 나오나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "할래말래는 '카페 말고 할 거리'를 찾는 서비스입니다. 카페·음식점은 추천 대상에서 빼고 보드게임카페, 방탈출, 볼링, 클라이밍, 공원, 전시 같은 액티비티만 담습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "얼마나 멀리까지 찾아 주나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "기본 반경은 도보 1km, 필터로 500m까지 좁힐 수 있습니다. 도보 시간은 시속 4km 기준으로 계산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "영업시간과 가격은 정확한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "지역 큐레이션 데이터의 영업시간·1인 예상 비용은 참고용입니다. 실제 운영시간과 가격은 방문 전에 지도 앱이나 매장에 확인해 주세요." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-site="stycd1104-tech.github.io/halle-malle">
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark" aria-hidden="true">?</span>
+      <span class="brand__text">할래말래</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="./" aria-current="page">놀거리 찾기</a>
+      <a href="guides.html">가이드</a>
+      <a href="about.html">소개</a>
+      <a href="contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ 1. 시작 화면 ============ -->
+  <div data-view="loc">
+    <section class="hero wrap">
+      <span class="badge"><span class="dot" aria-hidden="true"></span> 카페 말고 · 지금 1km 안에서</span>
+      <h1>갈까? 말까?<br><em>할래말래</em>가 골라줄게</h1>
+      <p class="hero__sub">지금 내 주변 1km, 카페 말고 당장 할 만한 놀거리를 <b>한 장씩</b> 넘겨 보세요. 비가 오면 실내, 밤이면 지금 열린 곳만 골라 드려요.</p>
+      <ul class="trust">
+        <li>회원가입 없음</li>
+        <li>위치 서버 저장 없음</li>
+        <li>무료</li>
+      </ul>
+    </section>
+
+    <noscript>
+      <div class="wrap">
+        <p class="privacy-note" style="margin-top:18px">
+          <span aria-hidden="true">⚙️</span>
+          <span>할래말래의 놀거리 추천은 브라우저에서 동작합니다. <b>JavaScript를 켜면</b> 주변 놀거리를 골라 드려요. <a href="guides.html">놀거리 가이드</a>는 JavaScript 없이도 읽을 수 있습니다.</span>
+        </p>
+      </div>
+    </noscript>
+
+    <section class="wrap loc" aria-labelledby="locTitle">
+      <h2 id="locTitle">어디서 놀까요?</h2>
+      <p class="loc__sub">GPS로 내 주변을 찾거나, 아래 지역을 골라 바로 시작해 보세요.</p>
+      <button type="button" class="btn btn--primary btn--geo" id="geoBtn">
+        <span aria-hidden="true">📍</span> 내 위치로 찾기
+      </button>
+      <p class="loc__status" id="locStatus" role="status"></p>
+      <div class="preset-grid" id="presetGrid">
+        <!-- js/app.js 에서 지역 칩을 그립니다 -->
+      </div>
+      <p class="privacy-note">
+        <span aria-hidden="true">🔒</span>
+        <span>위치는 <b>브라우저 안에서 거리 계산에만</b> 쓰고 서버에 저장하지 않아요. 권한을 허용하지 않아도 지역을 골라 쓸 수 있습니다.</span>
+      </p>
+    </section>
+
+    <section class="section wrap">
+      <div class="section__head">
+        <h2>이렇게 골라요</h2>
+        <p>고민하는 시간은 줄이고, 나가는 시간은 앞당깁니다.</p>
+      </div>
+      <ol class="steps">
+        <li><b>위치를 정해요.</b> GPS를 허용하거나 지역 프리셋을 누르면 끝. 회원가입도 로그인도 없어요.</li>
+        <li><b>날씨·시간·동행을 읽어요.</b> 비·눈·한파·미세먼지, 지금 시각, 혼자인지 둘인지, 영업 중인지를 함께 계산합니다.</li>
+        <li><b>할래 / 말래로 결정해요.</b> 카드를 밀거나 버튼을 누르면 다음 후보가 나오고, 할래를 고르면 도보 시간·비용·길찾기가 바로 뜹니다.</li>
+      </ol>
+    </section>
+
+    <section class="section wrap">
+      <div class="section__head">
+        <h2>이런 놀거리를 찾아요</h2>
+        <p>카페·음식점은 빼고, 몸을 쓰거나 손을 쓰는 것만 담았어요.</p>
+      </div>
+      <div class="cat-grid" id="catGrid">
+        <a class="cat" href="guides.html#indoor"><span>🎲</span>보드게임카페</a>
+        <a class="cat" href="guides.html#indoor"><span>🔐</span>방탈출</a>
+        <a class="cat" href="guides.html#indoor"><span>🎳</span>볼링</a>
+        <a class="cat" href="guides.html#indoor"><span>🎤</span>코인노래방</a>
+        <a class="cat" href="guides.html#indoor"><span>🧗</span>실내 클라이밍</a>
+        <a class="cat" href="guides.html#indoor"><span>🧵</span>공방·원데이</a>
+        <a class="cat" href="guides.html#solo"><span>📚</span>만화카페</a>
+        <a class="cat" href="guides.html#date"><span>🎬</span>영화관</a>
+        <a class="cat" href="guides.html#date"><span>🖼️</span>전시·미술관</a>
+        <a class="cat" href="guides.html#group"><span>👯</span>다트·스크린골프</a>
+        <a class="cat" href="guides.html#weather"><span>🌳</span>공원·산책</a>
+        <a class="cat" href="guides.html#weather"><span>🌃</span>전망대·야경</a>
+      </div>
+      <p class="center"><a class="btn btn--ghost" href="guides.html">놀거리 가이드 전체 보기 →</a></p>
+    </section>
+
+    <section class="section wrap faq">
+      <div class="section__head"><h2>자주 묻는 질문</h2></div>
+      <details>
+        <summary>위치 정보가 서버에 저장되나요?</summary>
+        <p>아니요. 위치는 브라우저에서 거리 계산에만 쓰고 운영자의 서버로 보내거나 저장하지 않습니다. 장소 검색을 위해 좌표가 날씨·지도 서비스로 전달될 수 있으며, 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 적어 두었습니다.</p>
+      </details>
+      <details>
+        <summary>카페나 맛집은 왜 안 나오나요?</summary>
+        <p>이 서비스는 “카페 말고 할 거리”를 찾는 도구예요. 카페·음식점은 빼고 보드게임·방탈출·볼링·클라이밍·공원·전시처럼 몸을 쓰거나 손을 쓰는 곳만 담았습니다.</p>
+      </details>
+      <details>
+        <summary>영업시간과 가격이 실제와 달라요.</summary>
+        <p>지역 큐레이션 데이터는 참고용이고, 실시간 지도 데이터는 영업시간 정보가 비어 있을 수 있습니다. 방문 전에 카카오맵·네이버지도에서 확인해 주세요. 화면의 “지금” 표시는 참고 지표입니다.</p>
+      </details>
+      <details>
+        <summary>친구에게 보낸 카드는 어떻게 열리나요?</summary>
+        <p>카드의 “여기 갈래?” 버튼을 누르면 링크가 만들어져요. 받은 사람은 링크만 열면 같은 장소 카드와 지도 버튼을 볼 수 있고, 회원가입은 필요 없습니다.</p>
+      </details>
+    </section>
+  </div>
+
+  <!-- ============ 2. 카드 화면 ============ -->
+  <div data-view="deck" hidden>
+    <section class="app wrap">
+      <div class="appbar">
+        <div class="appbar__loc">
+          <span class="appbar__pin" aria-hidden="true">📍</span>
+          <b id="locName">내 위치</b>
+          <button type="button" class="btn btn--tiny" id="changeLoc">변경</button>
+        </div>
+        <span class="wx-chip" id="wxChip" hidden></span>
+      </div>
+
+      <p class="whyline" id="whyLine">지금 조건에 맞는 곳을 고르는 중이에요.</p>
+
+      <div class="filters">
+        <div class="seg" role="group" aria-label="누구와 함께">
+          <button type="button" data-group="all" class="is-on" aria-pressed="true">🃏 전체</button>
+          <button type="button" data-group="solo" aria-pressed="false">🙋 혼자</button>
+          <button type="button" data-group="date" aria-pressed="false">💛 둘이</button>
+          <button type="button" data-group="group" aria-pressed="false">👯 여럿이</button>
+        </div>
+        <div class="seg seg--radius" role="group" aria-label="반경">
+          <button type="button" data-radius="500" aria-pressed="false">500m</button>
+          <button type="button" data-radius="1000" class="is-on" aria-pressed="true">1km</button>
+        </div>
+      </div>
+
+      <div id="deckWrap">
+        <div class="deck" id="deck" aria-live="polite"></div>
+
+        <div class="deck-actions">
+          <button type="button" class="btn btn--no" id="passBtn">
+            <span class="btn__emoji" aria-hidden="true">👎</span> 말래! 다음
+          </button>
+          <button type="button" class="btn btn--yes" id="goBtn">
+            <span class="btn__emoji" aria-hidden="true">🙌</span> 할래! 여기로
+          </button>
+        </div>
+
+        <div class="deck-foot">
+          <span class="progress" id="progress"></span>
+          <button type="button" class="passed-btn" id="passedBtn" hidden>
+            말래한 곳 <b id="passedCount">0</b>곳 다시 보기
+          </button>
+        </div>
+        <p class="src-note" id="srcNote"></p>
+      </div>
+
+      <div class="empty" id="empty" hidden>
+        <div class="empty__emoji" aria-hidden="true">🃏</div>
+        <h2 id="emptyTitle">후보를 다 봤어요</h2>
+        <p id="emptyDesc">조건을 바꾸면 새로운 곳이 나와요.</p>
+        <div class="empty__actions">
+          <button type="button" class="btn btn--primary" id="emptyAgain">말래한 곳 보기</button>
+          <button type="button" class="btn btn--ghost" id="emptyReset">처음부터 다시</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 3. 상세 화면 ============ -->
+  <div data-view="detail" hidden>
+    <section class="detail wrap" id="detailBody"></section>
+  </div>
+
+  <!-- ============ 4. 공유받은 카드 ============ -->
+  <div data-view="shared" hidden>
+    <section class="shared wrap" id="sharedBody"></section>
+  </div>
+
+  <!-- 말래 목록 시트 -->
+  <div class="sheet" id="passedSheet" hidden>
+    <div class="sheet__panel" role="dialog" aria-label="말래한 곳 목록">
+      <div class="sheet__head">
+        <h2>말래한 곳</h2>
+        <button type="button" class="btn btn--tiny" id="passedClose">닫기</button>
+      </div>
+      <div class="sheet__body" id="passedList"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand"><span class="brand__mark" aria-hidden="true">?</span> 할래말래</div>
+    <div class="site-footer__links">
+      <a href="./">놀거리 찾기</a>
+      <a href="guides.html">놀거리 가이드</a>
+      <a href="about.html">서비스 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+      <a href="contact.html">문의하기</a>
+    </div>
+    <p>할래말래는 카페·음식점을 제외한 주변 놀거리를 추천하는 참고용 서비스입니다. 영업시간·가격은 방문 전에 확인해 주세요.</p>
+    <p>실시간 장소 데이터 © OpenStreetMap contributors (ODbL) · 날씨 Open-Meteo · 위치는 브라우저 안에서만 거리 계산에 쓰입니다.</p>
+    <p>© 2026 할래말래. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/places.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
