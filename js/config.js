@@ -29,10 +29,12 @@ window.HALLE_CONFIG = {
   /* 실시간 결과가 이 개수보다 적으면 위키백과 공개 장소를 보강하고,
      그래도 부족하면 반경을 넓혀 다시 찾습니다. */
   MIN_LIVE_PLACES: 4,
-  /* 처음 반경에 장소가 적을 때 순서대로 넓혀 볼 반경(m) */
-  SPAN_STEPS: [1000, 2000, 3000],
-  /* 그래도 없으면 가장 가까운 지역 큐레이션 데이터를 이 거리 안에서만 사용 */
-  PRESET_FALLBACK_M: 8000,
+  /* 처음 반경에 장소가 적을 때 순서대로 넓혀 볼 반경(m)
+     (전국 중소도시·외곽에서 빈 화면이 나오지 않도록 5km까지 본다) */
+  SPAN_STEPS: [1000, 2000, 3000, 5000],
+  /* 그래도 없으면 가장 가까운 권역 큐레이션 데이터를 이 거리 안에서만 사용
+     (8km → 15km: 지방·외곽에서도 빈 화면 대신 "가장 가까운 권역"을 안내) */
+  PRESET_FALLBACK_M: 15000,
 
   /* 위키백과 지오서치 (키 불필요, 공개 문서 좌표) */
   WIKI_GEO_API: 'https://ko.wikipedia.org/w/api.php',
@@ -47,5 +49,16 @@ window.HALLE_CONFIG = {
   DEFAULT_RADIUS: 1000,       // m
   RADIUS_OPTIONS: [500, 1000],
   WALK_SPEED_M_PER_MIN: 67,   // 도보 4km/h
-  STORAGE_KEY: 'halle-malle:v1'
+  STORAGE_KEY: 'halle-malle:v1',
+
+  /* ---------- 익명 이용 통계 (js/analytics.js) ----------
+     VERCEL_ANALYTICS: 'auto' | true | false
+       'auto' — Vercel 배포에서 /_vercel/insights/script.js 가 실제로 있을 때만 로드합니다
+                (Analytics 미활성 상태에서 404 콘솔 에러가 생기지 않음)
+       true   — 스크립트를 무조건 시도, false — 사용 안 함 */
+  VERCEL_ANALYTICS: 'auto',
+  /* GA4 측정 ID(예: 'G-XXXXXXXXXX'). 비워 두면 GA4 스크립트를 아예 불러오지 않습니다. */
+  GA_MEASUREMENT_ID: '',
+  /* 익명 통계 자체를 끄고 싶을 때 false (privacy.html 안내와 함께 바꿔 주세요) */
+  ANALYTICS_ENABLED: true
 };

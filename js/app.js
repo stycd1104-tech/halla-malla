@@ -15,6 +15,13 @@
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var won = function (n) { return Number(n).toLocaleString('ko-KR') + '원'; };
 
+  /* 익명 이용 통계 — 값은 js/analytics.js 에서 한 번 더 걸러 보냅니다 */
+  function track(name, params) {
+    try {
+      if (typeof window.HALLE_TRACK === 'function') window.HALLE_TRACK(name, params || {});
+    } catch (e) { /* 통계 실패는 화면에 영향 없음 */ }
+  }
+
   var state = {
     center: null,
     label: '',
@@ -73,26 +80,78 @@
   }
 
   /* ---------------- 지역 선택 ---------------- */
-  function renderPresets() {
+  var presetGroup = null;
+
+  function regionCount(groupId) {
+    return D.REGIONS.filter(function (r) { return r.group === groupId; }).length;
+  }
+
+  function renderPresetTabs() {
+    var tabs = $('#presetTabs');
+    if (!tabs) return;
+    var groups = D.REGION_GROUPS || [];
+    tabs.innerHTML = groups.map(function (g) {
+      var on = g.id === presetGroup;
+      return '<button type="button" class="chip chip--group' + (on ? ' is-on' : '') +
+        '" data-rgroup="' + g.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<b>' + g.emoji + ' ' + g.label + '</b><span>' + regionCount(g.id) + '곳</span></button>';
+    }).join('');
+  }
+
+  function renderPresetGrid() {
     var grid = $('#presetGrid');
     if (!grid) return;
-    grid.innerHTML = D.REGIONS.map(function (r) {
+    var list = D.REGIONS.filter(function (r) { return !presetGroup || r.group === presetGroup; });
+    if (!list.length) list = D.REGIONS;
+    grid.innerHTML = list.map(function (r) {
       return '<button type="button" class="chip chip--region" data-region="' + r.id + '">' +
         '<b>' + r.name + '</b><span>' + r.sub + '</span></button>';
     }).join('');
-    grid.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-region]');
-      if (!btn) return;
-      var region = D.REGIONS.filter(function (r) { return r.id === btn.getAttribute('data-region'); })[0];
-      if (region) selectRegion(region);
-    });
+  }
+
+  function renderPresets() {
+    if (!presetGroup) {
+      var saved = loadState();
+      var savedRegion = saved.regionId && D.REGIONS.filter(function (r) { return r.id === saved.regionId; })[0];
+      presetGroup = (savedRegion && savedRegion.group) ||
+        (D.REGION_GROUPS && D.REGION_GROUPS[0] ? D.REGION_GROUPS[0].id : '');
+    }
+    renderPresetTabs();
+    renderPresetGrid();
+  }
+
+  function bindPresets() {
+    var tabs = $('#presetTabs');
+    if (tabs && !tabs.__bound) {
+      tabs.__bound = true;
+      tabs.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-rgroup]');
+        if (!btn) return;
+        presetGroup = btn.getAttribute('data-rgroup');
+        renderPresetTabs();
+        renderPresetGrid();
+        track('location_group', { group: presetGroup });
+      });
+    }
+    var grid = $('#presetGrid');
+    if (grid && !grid.__bound) {
+      grid.__bound = true;
+      grid.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-region]');
+        if (!btn) return;
+        var region = D.REGIONS.filter(function (r) { return r.id === btn.getAttribute('data-region'); })[0];
+        if (region) selectRegion(region);
+      });
+    }
   }
 
   function selectRegion(region) {
     state.regionId = region.id;
     state.center = { lat: region.lat, lng: region.lng };
     state.label = region.name;
+    presetGroup = region.group || presetGroup;
     saveState({ regionId: region.id, group: state.group, radius: state.radius });
+    track('location_select', { method: 'preset', label: region.name, region: region.id });
     startLoad();
   }
 
@@ -147,6 +206,7 @@
       state.geoAccuracy = c.accuracy || null;
       saveState({ lat: state.center.lat, lng: state.center.lng, regionId: null, geo: true });
       setLocStatus('');
+      track('location_select', { method: 'gps', label: 'gps' });
       startLoad();
     }
 
@@ -509,6 +569,7 @@
   function pass() {
     var item = currentItem();
     if (!item) return;
+    track('card_action', { action: 'malle', category: item.place.cat, place_name: item.place.name });
     state.passed.push(item);
     var top = $('.card--top');
     if (top) {
@@ -525,6 +586,7 @@
   function choose() {
     var item = currentItem();
     if (!item) return;
+    track('card_action', { action: 'halle', category: item.place.cat, place_name: item.place.name });
     openDetail(item);
   }
 
@@ -606,6 +668,11 @@
     location.href = t.app;
   }
 
+  var NAV_EVENT = {
+    kakaoRoute: 'kakao_route', naverRoute: 'naver_route',
+    kakaoMap: 'kakao_view', naverPlace: 'naver_view'
+  };
+
   function bindNav(root) {
     $$('[data-nav]', root || document).forEach(function (a) {
       if (a.__navBound) return;
@@ -617,7 +684,11 @@
         name: a.getAttribute('data-name') || ''
       };
       a.__nav = mapTargets(p)[target] || null;
-      a.addEventListener('click', function (e) { handleNav(e, a); });
+      a.addEventListener('click', function (e) {
+        /* 어떤 지도 동선으로 나갔는지만 익명으로 집계 (좌표는 보내지 않음) */
+        track('outbound_map', { provider: NAV_EVENT[target] || target });
+        handleNav(e, a);
+      });
     });
   }
 
@@ -698,15 +769,18 @@
     var cat = D.CATS[p.cat];
     var text = '여기 갈래? ' + p.name + ' (' + cat.label + ') · 도보 ' + P.walkMinutes(p.dist || 0) + '분';
     if (navigator.share) {
+      track('share_click', { method: 'share' });
       navigator.share({ title: '할래말래 — ' + p.name, text: text, url: url })
         .catch(function () { });
       return;
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
+      track('share_click', { method: 'copy' });
       navigator.clipboard.writeText(text + '\n' + url).then(function () {
         toast('공유 링크를 복사했어요');
       }).catch(function () { fallbackCopy(text + '\n' + url); });
     } else {
+      track('share_click', { method: 'copy' });
       fallbackCopy(text + '\n' + url);
     }
   }
@@ -805,6 +879,7 @@
           buildAndRender(currentHourOverride());
         } else renderShell();
         saveState({ group: state.group });
+        track('filter_change', { companion: state.group });
       });
     });
     $$('[data-radius]').forEach(function (b) {
@@ -814,6 +889,7 @@
         if (state.ctx) buildAndRender(currentHourOverride());
         else renderShell();
         saveState({ radius: state.radius });
+        track('filter_change', { companion: state.group, radius: state.radius });
       });
     });
 
@@ -846,6 +922,7 @@
   /* ---------------- 시작 ---------------- */
   function init() {
     renderPresets();
+    bindPresets();
     bind();
 
     if (checkShared()) return;

@@ -77,44 +77,60 @@
     ['코인노래', 'karaoke'], ['노래방', 'karaoke'], ['오락실', 'arcade'],
     ['게임장', 'arcade'], ['볼링', 'bowling'], ['당구', 'billiards'],
     ['영화', 'cinema'], ['시네마', 'cinema'], ['미술관', 'exhibition'],
-    ['갤러리', 'exhibition'], ['전시', 'exhibition'], ['공방', 'craft'],
+    ['박물관', 'exhibition'], ['갤러리', 'exhibition'], ['전시', 'exhibition'],
+    ['도서관', 'library'], ['공연장', 'theatre'], ['예술의전당', 'theatre'],
+    ['예술회관', 'theatre'], ['문화회관', 'theatre'], ['아트센터', 'theatre'],
+    ['공방', 'craft'],
     ['클라이밍', 'climbing'], ['볼더링', 'climbing'], ['피시방', 'pcbang'],
     ['PC방', 'pcbang'], ['다트', 'darts'], ['스크린골프', 'darts'],
     ['아쿠아리움', 'aquarium'], ['찜질', 'spa'], ['사우나', 'spa'],
-    ['수영장', 'pool'], ['공원', 'park'], ['산책', 'park'], ['둘레길', 'trail'],
-    ['시장', 'market'], ['전망', 'observatory'], ['스케이트', 'rink'],
-    ['눈썰매', 'rink'], ['놀이공원', 'theme'], ['테마파크', 'theme'],
-    ['VR', 'vr']
+    ['수영장', 'pool'], ['해수욕장', 'beach'], ['해변', 'beach'],
+    ['고궁', 'heritage'], ['한옥마을', 'heritage'], ['유적', 'heritage'],
+    ['동물원', 'zoo'],
+    ['공원', 'park'], ['산책', 'park'], ['둘레길', 'trail'],
+    ['시장', 'market'], ['전망', 'observatory'], ['스카이워크', 'observatory'],
+    ['스케이트', 'rink'], ['눈썰매', 'rink'], ['놀이공원', 'theme'],
+    ['테마파크', 'theme'], ['VR', 'vr']
   ];
 
   var OSM_RULES = [
     ['leisure', 'bowling_alley', 'bowling'],
     ['leisure', 'amusement_arcade', 'arcade'],
     ['leisure', 'escape_game', 'escape'],
+    ['leisure', 'trampoline_park', 'arcade'],
     ['leisure', 'park', 'park'],
     ['leisure', 'garden', 'park'],
     ['leisure', 'nature_reserve', 'trail'],
     ['leisure', 'ice_rink', 'rink'],
     ['leisure', 'water_park', 'theme'],
+    ['leisure', 'beach_resort', 'beach'],
+    ['leisure', 'climbing', 'climbing'],
     ['leisure', 'sports_centre', 'sports'],
     ['leisure', 'pitch', 'sports'],
+    ['leisure', 'track', 'sports'],
     ['leisure', 'fitness_centre', 'climbing'],
     ['leisure', 'sauna', 'spa'],
     ['leisure', 'swimming_pool', 'pool'],
     ['amenity', 'cinema', 'cinema'],
-    ['amenity', 'theatre', 'exhibition'],
+    ['amenity', 'theatre', 'theatre'],
+    ['amenity', 'concert_hall', 'theatre'],
     ['amenity', 'arts_centre', 'exhibition'],
     ['amenity', 'internet_cafe', 'pcbang'],
     ['amenity', 'karaoke_box', 'karaoke'],
+    ['amenity', 'library', 'library'],
     ['amenity', 'planetarium', 'exhibition'],
     ['amenity', 'public_bath', 'spa'],
     ['amenity', 'marketplace', 'market'],
     ['tourism', 'museum', 'exhibition'],
     ['tourism', 'gallery', 'exhibition'],
     ['tourism', 'aquarium', 'aquarium'],
-    ['tourism', 'zoo', 'theme'],
+    ['tourism', 'zoo', 'zoo'],
     ['tourism', 'theme_park', 'theme'],
-    ['tourism', 'viewpoint', 'observatory']
+    ['tourism', 'viewpoint', 'observatory'],
+    ['natural', 'beach', 'beach'],
+    ['historic', 'palace', 'heritage'],
+    ['historic', 'fort', 'heritage'],
+    ['historic', 'city_gate', 'heritage']
   ];
 
   function categoryOf(tags, name) {
@@ -162,20 +178,26 @@
      실패(null)와 "성공했지만 결과 없음([])"을 구분합니다. */
   var osmBest = null;
 
+  /* '주변에 아무것도 안 잡히는' 중소도시·외곽을 줄이려고 태그 범위를 넓게 잡습니다.
+     (도서관·공연장·해변·고궁·동물원·관측탑까지 포함) */
   function overpassTagsQuery(lat, lng, radius) {
     var at = '(around:' + Math.round(radius) + ',' + lat + ',' + lng + ')';
-    return '[out:json][timeout:20];(' +
-      'nwr' + at + '["leisure"~"^(bowling_alley|amusement_arcade|escape_game|park|garden|nature_reserve|ice_rink|water_park|sports_centre|pitch|fitness_centre|sauna|swimming_pool)$"];' +
-      'nwr' + at + '["amenity"~"^(cinema|theatre|arts_centre|internet_cafe|karaoke_box|planetarium|public_bath|marketplace)$"];' +
+    return '[out:json][timeout:25];(' +
+      'nwr' + at + '["leisure"~"^(bowling_alley|amusement_arcade|escape_game|park|garden|nature_reserve|ice_rink|water_park|beach_resort|sports_centre|track|pitch|fitness_centre|climbing|sauna|swimming_pool|trampoline_park)$"];' +
+      'nwr' + at + '["amenity"~"^(cinema|theatre|concert_hall|arts_centre|internet_cafe|karaoke_box|library|planetarium|public_bath|marketplace)$"];' +
       'nwr' + at + '["tourism"~"^(museum|gallery|aquarium|zoo|theme_park|viewpoint|attraction)$"];' +
-      ');out center tags 150;';
+      'nwr' + at + '["sport"~"^(billiards|bowling|climbing|swimming|ice_skating)$"];' +
+      'nwr' + at + '["natural"="beach"];' +
+      'nwr' + at + '["historic"~"^(palace|fort|city_gate|monument)$"];' +
+      'nwr' + at + '["man_made"="tower"]["tower:type"="observation"];' +
+      ');out center tags 320;';
   }
 
   function overpassNameQuery(lat, lng, radius) {
     var at = '(around:' + Math.round(radius) + ',' + lat + ',' + lng + ')';
-    return '[out:json][timeout:20];' +
-      'nwr' + at + '["name"~"노래방|볼링|당구장|PC방|피시방|만화카페|방탈출|보드게임|오락실|게임장|클라이밍|볼더링|스크린골프|다트|사우나|찜질방|수영장|미술관|박물관|전망대|스케이트|눈썰매|놀이공원"];' +
-      'out center tags 120;';
+    return '[out:json][timeout:25];' +
+      'nwr' + at + '["name"~"노래방|볼링|당구|PC방|피시방|만화카페|방탈출|보드게임|오락실|게임장|클라이밍|볼더링|스크린골프|다트|사우나|찜질|수영장|미술관|박물관|전시관|도서관|공연장|예술회관|문화회관|아트센터|전망대|스카이|스케이트|눈썰매|놀이공원|테마파크|아쿠아리움|해수욕장|해변|한옥마을|고궁|동물원|수목원|시장|공원|산책로|둘레길|등산로|체육관|국민체육"];' +
+      'out center tags 300;';
   }
 
   function parseOverpass(json) {
@@ -480,16 +502,18 @@
       var sources = countSources(places);
       var presetRegion = null;
 
-      /* 3) 그래도 3곳이 안 되면 가장 가까운 지역 큐레이션으로 보충 */
+      /* 3) 그래도 3곳이 안 되면 가장 가까운 지역 큐레이션으로 보충합니다.
+         중소도시·외곽은 8km로는 비는 경우가 많아 최대 15km까지 넓히고,
+         어느 권역을 기준으로 보여주는지 화면에 함께 안내합니다. */
       if (places.length < 3) {
         var target = region;
         if (!target) {
           var near = nearestRegion(center);
-          if (near.dist <= (CFG.PRESET_FALLBACK_M || 8000)) target = near.region;
+          if (near.dist <= (CFG.PRESET_FALLBACK_M || 15000)) target = near.region;
         }
         if (target) {
-          var preset = presetPlaces(target, center, CFG.PRESET_FALLBACK_M || 8000);
-          if (preset.length >= 3) {
+          var preset = presetPlaces(target, center, CFG.PRESET_FALLBACK_M || 15000);
+          if (preset.length >= 1) {
             preset.forEach(function (p) { p.source = 'preset'; });
             places = dedupe(places.concat(preset));
             measure(places, center);
@@ -515,6 +539,15 @@
       else source = 'osm';
 
       if (osmDead && !liveCount) notes.push('실시간 지도(OpenStreetMap) 데이터를 불러오지 못했어요.');
+
+      /* 아무것도 못 찾았을 때는 가장 가까운 권역을 짚어 줍니다 */
+      if (!places.length) {
+        var far = nearestRegion(center);
+        if (far.region) {
+          notes.push('이 근처에는 등록된 놀거리가 없어요. 가장 가까운 권역은 ' + far.region.name +
+            ' (' + fmtDist(far.dist) + ')이에요. 그 지역을 골라 보세요.');
+        }
+      }
 
       var value = {
         places: places,

@@ -68,7 +68,7 @@
         {
           "@type": "Question",
           "name": "얼마나 멀리까지 찾아 주나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "기본 반경은 도보 1km, 필터로 500m까지 좁힐 수 있습니다. 도보 시간은 시속 4km 기준으로 계산합니다. 처음 반경 안에 등록된 장소가 적으면 2km → 3km 순서로 넓혀 찾고, 화면에 그 사실을 함께 표시합니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "기본 반경은 도보 1km, 필터로 500m까지 좁힐 수 있습니다. 도보 시간은 시속 4km 기준으로 계산합니다. 처음 반경 안에 등록된 장소가 적으면 2km → 3km → 5km 순서로 넓혀 찾고, 그래도 없으면 가장 가까운 권역(최대 15km) 데이터를 함께 보여 주며 화면에 그 사실을 표시합니다." }
         },
         {
           "@type": "Question",
@@ -123,13 +123,16 @@
 
     <section class="wrap loc" aria-labelledby="locTitle">
       <h2 id="locTitle">어디서 놀까요?</h2>
-      <p class="loc__sub">GPS로 내 주변을 찾거나, 아래 지역을 골라 바로 시작해 보세요.</p>
+      <p class="loc__sub">GPS로 내 주변을 찾거나, 아래 권역에서 지역을 골라 바로 시작해 보세요. 전국 36개 권역을 준비했어요.</p>
       <button type="button" class="btn btn--primary btn--geo" id="geoBtn">
         <span aria-hidden="true">📍</span> 내 위치로 찾기
       </button>
       <p class="loc__status" id="locStatus" role="status"></p>
+      <div class="preset-tabs" id="presetTabs" role="group" aria-label="권역 선택">
+        <!-- js/app.js 에서 권역 탭(서울/인천·경기/…)을 그립니다 -->
+      </div>
       <div class="preset-grid" id="presetGrid">
-        <!-- js/app.js 에서 지역 칩을 그립니다 -->
+        <!-- js/app.js 에서 선택한 권역의 지역 칩을 그립니다 -->
       </div>
       <p class="privacy-note">
         <span aria-hidden="true">🔒</span>
@@ -191,7 +194,7 @@
       </details>
       <details>
         <summary>반경 안에 장소가 없으면 어떻게 되나요?</summary>
-        <p>1km(또는 500m) 안에 등록된 장소가 적으면 2km → 3km 순서로 넓혀 다시 찾아보고, 얼마나 넓혔는지 화면에 알려 드려요. 지도 앱으로 열기나 길찾기는 휴대폰에서 카카오맵·네이버지도 앱으로 바로 열리고, 출발지는 앱이 잡는 현재 위치를 씁니다.</p>
+        <p>1km(또는 500m) 안에 등록된 장소가 적으면 2km → 3km → 5km 순서로 넓혀 다시 찾아보고, 그래도 없으면 가장 가까운 권역(최대 15km)의 큐레이션 데이터를 함께 보여 드려요. 얼마나 넓혔는지, 어느 권역 기준인지 화면에 알려 드립니다. 지도 앱으로 열기나 길찾기는 휴대폰에서 카카오맵·네이버지도 앱으로 바로 열리고, 출발지는 앱이 잡는 현재 위치를 씁니다.</p>
       </details>
     </section>
   </div>
@@ -299,6 +302,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/config.js"></script>
+<script src="js/analytics.js"></script>
 <script src="js/data.js"></script>
 <script src="js/places.js"></script>
 <script src="js/weather.js"></script>

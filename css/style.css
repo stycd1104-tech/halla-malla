@@ -198,11 +198,45 @@ h1 em {
   color: var(--coral-deep);
   font-weight: 700;
 }
+.preset-tabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 16px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.preset-tabs::-webkit-scrollbar { display: none; }
+.chip--group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  background: #fff;
+  border: 2px solid #E2D6C4;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--ink);
+  transition: background .15s ease, border-color .15s ease, transform .08s ease;
+}
+.chip--group b { font-size: .82rem; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.chip--group span { font-size: .66rem; color: var(--muted); }
+.chip--group:hover { background: var(--coral-soft); }
+.chip--group.is-on {
+  background: var(--coral);
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.chip--group.is-on span { color: rgba(255, 255, 255, .85); }
+.chip--group:active { transform: translateY(1px); }
 .preset-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 10px;
 }
 .chip--region {
   display: flex;

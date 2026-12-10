@@ -28,8 +28,9 @@ halle-malle/
 │   └── og-image.png    SNS 공유 기본 이미지 (1200×630)
 ├── css/style.css       전체 스타일 (모바일 퍼스트, 360px 대응)
 └── js/
-    ├── config.js       사이트 주소·카카오 키·API 엔드포인트 설정
-    ├── data.js         놀거리 카테고리 25종 + 지역 프리셋 9곳 + 내장 장소 170여 곳
+    ├── config.js       사이트 주소·카카오 키·API 엔드포인트·GA4 측정 ID·통계 설정
+    ├── analytics.js    익명 이용 통계 (Vercel Web Analytics + GA4, 좌표 미전송)
+    ├── data.js         놀거리 카테고리 30종 + 전국 권역 프리셋 36곳 + 내장 장소 466곳
     ├── places.js       Haversine 거리, 영업시간 판정, 카카오/Overpass 조회, 폴백
     ├── weather.js      Open-Meteo 날씨·대기질, WMO 코드 해석
     ├── engine.js       추천 점수(거리·날씨·시간·동행·영업)와 정렬
@@ -124,8 +125,8 @@ KAKAO_PROXY_URL: '/api/kakao',
 1. 카카오 키/프록시가 있으면 키워드 15종(보드게임·방탈출·만화카페·코인노래방·오락실·볼링·당구·영화관·미술관·공방·클라이밍·PC방·다트·공원·전시)을 반경 내에서 검색 → 6곳 이상이면 그대로 사용.
 2. 없거나 부족하면 OpenStreetMap Overpass API(미러 4곳 순차 시도, 미러당 7초·전체 12초 예산). `leisure`·`amenity`·`tourism` 태그를 조회하고, 결과가 적으면 이름 기반(노래방·볼링·당구·PC방 등) 질의와 넓은 반경 질의를 차례로 보강합니다. 한 번 성공한 미러를 다음 요청에서 먼저 씁니다.
 3. 그래도 적으면 **위키백과 지오서치**(키 불필요)에서 문서 제목에 놀거리 낱말이 들어간 주변 장소(공원·시장·미술관·운동장 등)를 보강합니다.
-4. 처음 반경(500m/1km)에 장소가 모자라면 **2km → 3km로 단계적으로 넓혀** 다시 찾고, 넓힌 사실을 화면에 표시합니다.
-5. 그래도 3곳이 안 되면 **내장 지역 데이터**(9개 지역, 170여 곳)로 폴백. 위치가 프리셋 8km 이내면 가장 가까운 지역 데이터를 8km 안에서만 사용합니다.
+4. 처음 반경(500m/1km)에 장소가 모자라면 **2km → 3km → 5km로 단계적으로 넓혀** 다시 찾고, 넓힌 사실을 화면에 표시합니다.
+5. 그래도 3곳이 안 되면 **내장 지역 데이터**(전국 36개 권역, 466곳)로 폴백. 위치가 프리셋 15km 이내면 가장 가까운 권역 데이터를 15km 안에서만 사용하고, 어느 권역을 기준으로 보여주는지 화면에 함께 안내합니다.
 6. 모든 결과는 이름·좌표 기준으로 중복을 제거하고, 화면 아래에 출처(카카오/OpenStreetMap/위키백과/지역 큐레이션)를 표시합니다.
 
 ### 4-4. 지도·길찾기 링크
@@ -133,6 +134,18 @@ KAKAO_PROXY_URL: '/api/kakao',
 - 휴대폰(Android)은 `intent://` URL로 앱을 열고, 앱이 없으면 `S.browser_fallback_url`로 웹 지도로 이어집니다. iOS는 앱 스킴(`kakaomap://`, `nmap://`)을 먼저 시도하고 1.6초 안에 앱이 열리지 않으면 웹 지도로 넘어갑니다.
 - 데스크톱은 웹 지도(`map.kakao.com/link/...`, `map.naver.com/p/directions/-/...`)로 열립니다.
 - `내 위치로 찾기`는 정확도 우선(15초)으로 잡고, 시간 초과·측위 실패 시 네트워크 측위로 한 번 더 시도합니다. 권한 거부·위치 서비스 꺼짐·시간 초과를 각각 다른 안내로 보여 줍니다.
+
+---
+
+### 4-5. 익명 이용 통계 (`js/analytics.js`)
+
+모든 HTML 페이지가 `js/analytics.js`를 불러옵니다. **좌표·개인정보는 보내지 않고**, 페이지뷰와 버튼 이벤트 이름만 집계합니다.
+
+- **Vercel Web Analytics**: `/_vercel/insights/script.js`를 **존재 확인(fetch) 후에만** 넣습니다. Vercel 대시보드에서 Web Analytics를 켜면 자동 동작하고, 꺼져 있으면(404) 스크립트를 넣지 않아 콘솔이 지저분해지지 않습니다.
+- **GA4**: `js/config.js`의 `GA_MEASUREMENT_ID`(예: `G-XXXXXXXXXX`)를 채우면 자동으로 `gtag.js`를 불러옵니다. 비워 두면 GA4 스크립트를 아예 요청하지 않습니다(IP 익명화·광고 신호 끔·`page_location`은 경로만).
+- 스위치: `VERCEL_ANALYTICS`(`'auto'`/`true`/`false`), `ANALYTICS_ENABLED`.
+- 이벤트: `location_select`(`method`: gps/preset, `label`), `location_group`, `card_action`(`action`: halle/malle, `category`, `place_name`), `filter_change`(`companion`, `radius`), `outbound_map`(`provider`: kakao_route/naver_route/kakao_view/naver_view), `share_click`(`method`: share/copy).
+- `window.HALLE_TRACK(name, params)`로 어디서든 보낼 수 있고, `analytics.js`의 `sanitize`가 좌표로 보이는 키(lat·lng·coord 등)를 전송 직전에 제거합니다.
 
 ---
 
@@ -180,7 +193,7 @@ KAKAO_PROXY_URL: '/api/kakao',
 
 - [x] 모든 페이지 HTTP 200, 콘솔 에러 0 (정적 페이지·카드 화면)
 - [x] 360px 모바일 가로 오버플로 0 (홈·카드·가이드)
-- [x] 지역 프리셋 9곳 전환, GPS 위치 사용
+- [x] 전국 36개 권역 프리셋(권역 탭 전환), GPS 위치 사용
 - [x] 할래/말래 버튼·스와이프로 카드 넘기기, 진행 표시
 - [x] 혼자/둘이/여럿이 필터, 500m/1km 반경 필터
 - [x] 비·눈·한파·야간 조건에서 실내 우선 정렬
@@ -230,7 +243,7 @@ LD_LIBRARY_PATH=/workspace/.local/chromedeps/root/usr/lib/x86_64-linux-gnu pytho
 - **광고 제거 확인** — 7개 HTML·CSS에 `ad-slot`·`adsbygoogle`·`AdSense`·`AD` 박스 0, 화면에 `AD` 문구 없음(데스크톱·모바일)
 - **서브패스 배포 시뮬레이션** — `/halle-malle/` 아래에서 11개 자원 모두 200, 4xx/5xx 0, CSS·JS 적용, 카드 27곳 로드, 공유 링크·내부 상대 링크 유지
 - 광고 슬롯이 빠진 자리 여백: 홈 34px, 가이드 목차↔본문 24px, 본문↔CTA 26px, 문서↔푸터 40px
-- 지역 프리셋 9곳 전환·GPS 위치·GPS 거부 안내
+- 전국 36개 권역 프리셋(권역 탭)·GPS 위치·GPS 거부 안내
 - 할래/말래 버튼·스와이프, 진행 표시, 말래 목록·다시 보기, 카드 소진 후 빈 상태
 - 혼자/둘이/여럿이 필터, 500m/1km 반경 필터
 - 비 오는 밤 → 상위 5곳 전부 실내 / 맑은 낮 → 야외 상위 / 한파 → 실내 4곳 이상 / 23시 → 영업 종료 카드 제외
