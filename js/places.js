@@ -502,29 +502,32 @@
       var sources = countSources(places);
       var presetRegion = null;
 
-      /* 3) 그래도 3곳이 안 되면 가장 가까운 지역 큐레이션으로 보충합니다.
-         중소도시·외곽은 8km로는 비는 경우가 많아 최대 15km까지 넓히고,
-         어느 권역을 기준으로 보여주는지 화면에 함께 안내합니다. */
-      if (places.length < 3) {
-        var target = region;
-        if (!target) {
-          var near = nearestRegion(center);
-          if (near.dist <= (CFG.PRESET_FALLBACK_M || 15000)) target = near.region;
-        }
-        if (target) {
-          var preset = presetPlaces(target, center, CFG.PRESET_FALLBACK_M || 15000);
-          if (preset.length >= 1) {
-            preset.forEach(function (p) { p.source = 'preset'; });
-            places = dedupe(places.concat(preset));
-            measure(places, center);
-            /* 실제로 담긴 장소 기준으로 반경을 다시 계산합니다
-               (프리셋 지역을 직접 고른 경우엔 1km 그대로) */
-            span = fitSpan(places, steps, MIN);
-            places = within(places, span);
-            sources = countSources(places);
-            presetRegion = target;
-          }
-        }
+      /* 내장 지역 데이터를 합칩니다. */
+      function mergePreset(target) {
+        if (!target) return;
+        var preset = presetPlaces(target, center, CFG.PRESET_FALLBACK_M || 15000);
+        if (!preset.length) return;
+        preset.forEach(function (p) { p.source = 'preset'; });
+        places = dedupe(places.concat(preset));
+        measure(places, center);
+        /* 실제로 담긴 장소 기준으로 반경을 다시 계산합니다
+           (프리셋 지역을 직접 고른 경우엔 1km 그대로) */
+        span = fitSpan(places, steps, MIN);
+        places = within(places, span);
+        sources = countSources(places);
+        presetRegion = target;
+      }
+
+      /* 3-1) 지역을 직접 고른 경우에는 그 권역 큐레이션을 항상 함께 보여줍니다.
+             (실시간 지도 결과가 몇 개만 잡혀도 노래방·PC방 같은
+              실내 놀거리가 빠지지 않도록) */
+      if (region) {
+        mergePreset(region);
+      } else if (places.length < 3) {
+        /* 3-2) GPS 기준이고 실시간 결과가 거의 없을 때는 가장 가까운 권역으로 보충.
+               중소도시·외곽은 8km로는 비는 경우가 많아 최대 15km까지 넓힙니다. */
+        var near = nearestRegion(center);
+        if (near.dist <= (CFG.PRESET_FALLBACK_M || 15000)) mergePreset(near.region);
       }
 
       var liveCount = sources.kakao + sources.osm + sources.wiki;
