@@ -120,16 +120,23 @@
 
   /* ---------------- 불러오기 ---------------- */
   function fakeWeather(kind, hour) {
-    var code = kind === 'rain' ? 63 : kind === 'snow' ? 73 : kind === 'clear' ? 0 : 3;
-    var temp = kind === 'cold' ? -3 : kind === 'hot' ? 31 : kind === 'clear' ? 18 : kind === 'rain' ? 12 : kind === 'snow' ? -1 : 16;
+    /* kind: clear · cloud · rain · snow · cold · hot · rainsoon · snowsoon */
+    var isRainSoonOnly = kind === 'rainsoon';
+    var isSnowSoonOnly = kind === 'snowsoon';
+    var code = kind === 'rain' ? 63 : kind === 'snow' ? 73 : kind === 'clear' ? 0 : (isRainSoonOnly || isSnowSoonOnly) ? 1 : 3;
+    var temp = kind === 'cold' ? -3 : kind === 'hot' ? 31 : kind === 'clear' ? 18 : kind === 'rain' ? 12 : kind === 'snow' ? -1 : kind === 'snowsoon' ? -1 : 16;
+    var rainNow = kind === 'rain', snowNow = kind === 'snow';
+    var rainForecast = rainNow || isRainSoonOnly;
+    var snowForecast = snowNow || isSnowSoonOnly;
     return {
       ok: true, temp: temp, feels: temp, code: code,
       text: W.label(code)[0], emoji: W.label(code)[1],
       isDay: code === 0 && hour >= 7 && hour < 18,
-      precipitation: kind === 'rain' ? 2.4 : 0,
-      rainNow: kind === 'rain', snowNow: kind === 'snow',
-      rainSoon: kind === 'rain', snowSoon: kind === 'snow',
-      prob: kind === 'rain' ? 80 : 0, wind: 8,
+      precipitation: rainNow ? 2.4 : 0,
+      rainNow: rainNow, snowNow: snowNow,
+      rainForecast: rainForecast, snowForecast: snowForecast,
+      rainSoon: rainNow || rainForecast, snowSoon: snowNow || snowForecast,
+      prob: (rainNow || isRainSoonOnly) ? 80 : 0, wind: 8,
       pm: null, pmText: '', pmTone: 'normal', source: 'test'
     };
   }

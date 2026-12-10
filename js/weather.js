@@ -41,7 +41,7 @@
     var wxUrl = CFG.WEATHER_URL + '?latitude=' + lat.toFixed(4) + '&longitude=' + lng.toFixed(4) +
       '&current=temperature_2m,apparent_temperature,precipitation,rain,snowfall,weather_code,is_day,wind_speed_10m' +
       '&hourly=precipitation_probability,weather_code,temperature_2m' +
-      '&timezone=auto&forecast_days=1';
+      '&timezone=auto&forecast_days=2';
     var airUrl = CFG.AIR_URL + '?latitude=' + lat.toFixed(4) + '&longitude=' + lng.toFixed(4) +
       '&current=pm10,pm2_5&timezone=auto';
 
@@ -78,10 +78,14 @@
     }
     var maxProb = probs.length ? Math.max.apply(null, probs) : 0;
 
+    /* 지금 내리는 비·눈과, 앞으로 3시간 안에 올 비·눈을 따로 둡니다.
+       화면 문구가 실제 날씨(예: ☀️ 대체로 맑음)와 어긋나지 않게 하기 위해서입니다. */
     var rainNow = (cur.precipitation || 0) > 0.05 || (cur.rain || 0) > 0 || isRainCode(code);
     var snowNow = (cur.snowfall || 0) > 0 || isSnowCode(code);
-    var rainSoon = rainNow || codes.some(isRainCode) || maxProb >= 60;
-    var snowSoon = snowNow || codes.some(isSnowCode);
+    var rainForecast = !rainNow && (codes.some(isRainCode) || maxProb >= 60);
+    var snowForecast = !snowNow && codes.some(isSnowCode);
+    var rainSoon = rainNow || rainForecast;
+    var snowSoon = snowNow || snowForecast;
 
     var pm = null, pmText = '', pmTone = '';
     if (air && air.current) {
@@ -107,6 +111,8 @@
       precipitation: cur.precipitation || 0,
       rainNow: rainNow,
       snowNow: snowNow,
+      rainForecast: rainForecast,
+      snowForecast: snowForecast,
       rainSoon: rainSoon,
       snowSoon: snowSoon,
       prob: maxProb,

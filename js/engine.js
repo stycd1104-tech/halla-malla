@@ -23,8 +23,12 @@
     var isNight = hour >= 20 || hour < 6 || sunDown;
     var period = hour < 6 ? 'late' : hour < 11 ? 'morning' : hour < 17 ? 'day' : hour < 22 ? 'evening' : 'late';
 
-    var rain = !!(wx && wx.ok && (wx.rainNow || wx.rainSoon));
-    var snow = !!(wx && wx.ok && (wx.snowNow || wx.snowSoon));
+    var rainNow = !!(wx && wx.ok && wx.rainNow);
+    var snowNow = !!(wx && wx.ok && wx.snowNow);
+    var rainForecast = !!(wx && wx.ok && (wx.rainForecast != null ? wx.rainForecast : (wx.rainSoon && !wx.rainNow)));
+    var snowForecast = !!(wx && wx.ok && (wx.snowForecast != null ? wx.snowForecast : (wx.snowSoon && !wx.snowNow)));
+    var rain = rainNow || rainForecast;
+    var snow = snowNow || snowForecast;
     var temp = wx && wx.ok && wx.temp != null ? wx.temp : null;
     var cold = temp != null && temp <= 4;
     var veryCold = temp != null && temp <= -4;
@@ -34,8 +38,10 @@
     var clearDay = clear && !isNight && hour >= 7 && hour < 18;
 
     var bits = [];
-    if (snow) bits.push('눈');
-    else if (rain) bits.push('비');
+    if (snowNow) bits.push('눈');
+    else if (rainNow) bits.push('비');
+    else if (snowForecast) bits.push('곧 눈');
+    else if (rainForecast) bits.push('곧 비');
     else if (veryCold) bits.push('한파');
     else if (cold) bits.push('추운 날');
     else if (hot) bits.push('더운 날');
@@ -44,7 +50,8 @@
     bits.push(period === 'morning' ? '아침' : period === 'day' ? '낮' : period === 'evening' ? '저녁' : '밤');
 
     var headline;
-    if (rain || snow) headline = '지금 ' + (snow ? '눈' : '비') + ' 와요 · 실내 위주로 골랐어요';
+    if (rainNow || snowNow) headline = '지금 ' + (snowNow ? '눈' : '비') + ' 와요 · 실내 위주로 골랐어요';
+    else if (rainForecast || snowForecast) headline = '곧 ' + ((snowForecast && !rainForecast) ? '눈' : '비') + ' 소식 · 실내 위주로 골랐어요';
     else if (pmBad) headline = '미세먼지가 나빠요 · 실내 위주로 골랐어요';
     else if (cold) headline = '지금 ' + temp + '°C · 따뜻한 실내가 좋아요';
     else if (hot) headline = '지금 ' + temp + '°C · 시원한 실내가 좋아요';
@@ -55,6 +62,7 @@
     return {
       hour: hour, isNight: isNight, period: period,
       rain: rain, snow: snow, temp: temp, cold: cold, veryCold: veryCold, hot: hot,
+      rainNow: rainNow, snowNow: snowNow, rainForecast: rainForecast, snowForecast: snowForecast,
       pmBad: pmBad, clear: clear, clearDay: clearDay,
       group: opts.group || 'all',
       radius: opts.radius || 1000,
@@ -90,13 +98,19 @@
     if (ctx.group === 'date' && cat.date >= 0.85) reasons.push('둘이 하기 좋은 액티비티예요');
     if (ctx.group === 'group' && cat.group >= 0.9) reasons.push('여럿이 몰려가기 좋아요');
 
-    /* 날씨 */
-    if (ctx.rain) {
+    /* 날씨 — 지금 내리는 비와 곧 올 비를 다른 문구로 */
+    if (ctx.rainNow) {
       if (place.indoor) { s += 48; reasons.push('비가 와도 젖을 일 없는 실내예요'); }
       else s -= 62;
-    } else if (ctx.snow) {
+    } else if (ctx.rainForecast) {
+      if (place.indoor) { s += 40; reasons.push('비 예보가 있어 실내로 골랐어요'); }
+      else s -= 52;
+    } else if (ctx.snowNow) {
       if (place.indoor) { s += 44; reasons.push('눈이 와도 발이 편한 실내예요'); }
       else s -= 58;
+    } else if (ctx.snowForecast) {
+      if (place.indoor) { s += 38; reasons.push('눈 예보가 있어 실내로 골랐어요'); }
+      else s -= 50;
     }
 
     if (ctx.cold) {
