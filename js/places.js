@@ -1,7 +1,8 @@
 /* ============================================================
    할래말래 — 장소 데이터 계층
    · Haversine 거리 · 영업시간 판정
-   · 카카오 로컬 API(키가 있을 때) → Overpass(OpenStreetMap) → 내장 지역 데이터
+   · 카카오 로컬 API(키가 있을 때) → Overpass(OpenStreetMap) → 위키백과 공개 장소 → 내장 지역 데이터
+   · 처음 반경에 장소가 적으면 2km → 3km로 단계적으로 넓혀 찾습니다
    ============================================================ */
 (function () {
   'use strict';
@@ -18,6 +19,11 @@
   }
   function walkMinutes(m) {
     return Math.max(1, Math.round(m / CFG.WALK_SPEED_M_PER_MIN));
+  }
+  function fmtDist(m) {
+    if (m == null) return '';
+    if (m < 1000) return Math.round(m) + 'm';
+    return (Math.round(m / 100) / 10).toFixed(1) + 'km';
   }
 
   /* ---------------- 영업시간 ---------------- */
@@ -77,7 +83,8 @@
     ['아쿠아리움', 'aquarium'], ['찜질', 'spa'], ['사우나', 'spa'],
     ['수영장', 'pool'], ['공원', 'park'], ['산책', 'park'], ['둘레길', 'trail'],
     ['시장', 'market'], ['전망', 'observatory'], ['스케이트', 'rink'],
-    ['눈썰매', 'rink'], ['놀이공원', 'theme'], ['테마파크', 'theme']
+    ['눈썰매', 'rink'], ['놀이공원', 'theme'], ['테마파크', 'theme'],
+    ['VR', 'vr']
   ];
 
   var OSM_RULES = [
@@ -90,7 +97,10 @@
     ['leisure', 'ice_rink', 'rink'],
     ['leisure', 'water_park', 'theme'],
     ['leisure', 'sports_centre', 'sports'],
+    ['leisure', 'pitch', 'sports'],
     ['leisure', 'fitness_centre', 'climbing'],
+    ['leisure', 'sauna', 'spa'],
+    ['leisure', 'swimming_pool', 'pool'],
     ['amenity', 'cinema', 'cinema'],
     ['amenity', 'theatre', 'exhibition'],
     ['amenity', 'arts_centre', 'exhibition'],
@@ -98,6 +108,7 @@
     ['amenity', 'karaoke_box', 'karaoke'],
     ['amenity', 'planetarium', 'exhibition'],
     ['amenity', 'public_bath', 'spa'],
+    ['amenity', 'marketplace', 'market'],
     ['tourism', 'museum', 'exhibition'],
     ['tourism', 'gallery', 'exhibition'],
     ['tourism', 'aquarium', 'aquarium'],
@@ -115,7 +126,6 @@
       if (tags[OSM_RULES[j][0]] === OSM_RULES[j][1]) return OSM_RULES[j][2];
     }
     if (tags.tourism === 'attraction') return 'observatory';
-    if (tags.shop === 'mall') return null;
     return null;
   }
 
@@ -139,32 +149,79 @@
     };
   }
 
-  /* ---------------- Overpass ---------------- */
-  function overpassQuery(lat, lng, radius) {
-    var at = '(around:' + Math.round(radius) + ',' + lat + ',' + lng + ')';
-    return '[out:json][timeout:12];(' +
-      'nwr' + at + '["leisure"~"^(bowling_alley|amusement_arcade|escape_game|park|garden|nature_reserve|ice_rink|water_park|sports_centre|fitness_centre)$"];' +
-      'nwr' + at + '["amenity"~"^(cinema|theatre|arts_centre|internet_cafe|karaoke_box|planetarium|public_bath)$"];' +
-      'nwr' + at + '["tourism"~"^(museum|gallery|aquarium|zoo|theme_park|viewpoint|attraction)$"];' +
-      ');out center tags 80;';
+  function measure(list, center) {
+    list.forEach(function (p) { p.dist = haversine(center.lat, center.lng, p.lat, p.lng); });
+    return list;
+  }
+  function within(list, radius) {
+    return list.filter(function (p) { return p.dist <= radius + 1; });
   }
 
-  function fetchOverpass(center, radius) {
-    var q = overpassQuery(center.lat, center.lng, radius);
-    var urls = CFG.OVERPASS_ENDPOINTS.slice();
+  /* ---------------- Overpass (OpenStreetMap) ----------------
+     여러 미러를 차례로 시도하고, 전체 시간 예산을 넘기면 포기합니다.
+     실패(null)와 "성공했지만 결과 없음([])"을 구분합니다. */
+  var osmBest = null;
 
-    return new Promise(function (resolve, reject) {
+  function overpassTagsQuery(lat, lng, radius) {
+    var at = '(around:' + Math.round(radius) + ',' + lat + ',' + lng + ')';
+    return '[out:json][timeout:20];(' +
+      'nwr' + at + '["leisure"~"^(bowling_alley|amusement_arcade|escape_game|park|garden|nature_reserve|ice_rink|water_park|sports_centre|pitch|fitness_centre|sauna|swimming_pool)$"];' +
+      'nwr' + at + '["amenity"~"^(cinema|theatre|arts_centre|internet_cafe|karaoke_box|planetarium|public_bath|marketplace)$"];' +
+      'nwr' + at + '["tourism"~"^(museum|gallery|aquarium|zoo|theme_park|viewpoint|attraction)$"];' +
+      ');out center tags 150;';
+  }
+
+  function overpassNameQuery(lat, lng, radius) {
+    var at = '(around:' + Math.round(radius) + ',' + lat + ',' + lng + ')';
+    return '[out:json][timeout:20];' +
+      'nwr' + at + '["name"~"노래방|볼링|당구장|PC방|피시방|만화카페|방탈출|보드게임|오락실|게임장|클라이밍|볼더링|스크린골프|다트|사우나|찜질방|수영장|미술관|박물관|전망대|스케이트|눈썰매|놀이공원"];' +
+      'out center tags 120;';
+  }
+
+  function parseOverpass(json) {
+    var out = [];
+    (json.elements || []).forEach(function (el) {
+      var t = el.tags || {};
+      var name = t['name:ko'] || t.name;
+      if (!name) return;
+      var cat = categoryOf(t, name);
+      if (!cat) return;
+      var lat = el.lat != null ? el.lat : (el.center && el.center.lat);
+      var lng = el.lon != null ? el.lon : (el.center && el.center.lon);
+      if (lat == null || lng == null) return;
+      var indoor = D.CATS[cat].indoor;
+      if (cat === 'sports' || cat === 'pool') indoor = t.indoor === 'yes' || t.building != null;
+      out.push(makePlace({
+        name: name, cat: cat, lat: lat, lng: lng, indoor: indoor,
+        hours: t.opening_hours || null,
+        addr: [t['addr:road'], t['addr:district']].filter(Boolean).join(' ') || t['addr:full'] || '',
+        source: 'osm'
+      }));
+    });
+    return out;
+  }
+
+  function fetchOverpass(query) {
+    var urls = (CFG.OVERPASS_ENDPOINTS || []).slice();
+    if (osmBest) {
+      var bi = urls.indexOf(osmBest);
+      if (bi > 0) { urls.splice(bi, 1); urls.unshift(osmBest); }
+    }
+    var deadline = Date.now() + (CFG.OVERPASS_BUDGET_MS || 12000);
+
+    return new Promise(function (resolve) {
       var idx = 0;
-      function attempt() {
-        if (idx >= urls.length) { reject(new Error('overpass_unavailable')); return; }
+      function next() {
+        var left = deadline - Date.now();
+        if (idx >= urls.length || left < 900) { resolve(null); return; }
         var url = urls[idx++];
         var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, CFG.OVERPASS_TIMEOUT_MS);
+        var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, Math.min(CFG.OVERPASS_TIMEOUT_MS || 7000, left));
 
         fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: 'data=' + encodeURIComponent(q),
+          body: 'data=' + encodeURIComponent(query),
           signal: ctrl ? ctrl.signal : undefined
         }).then(function (res) {
           clearTimeout(timer);
@@ -173,34 +230,71 @@
         }).then(function (text) {
           var json;
           try { json = JSON.parse(text); } catch (e) { throw new Error('bad_json'); }
-          if (!json.elements) throw new Error('no_elements');
-          var out = [];
-          json.elements.forEach(function (el) {
-            var t = el.tags || {};
-            var name = t['name:ko'] || t.name;
-            if (!name) return;
-            var cat = categoryOf(t, name);
-            if (!cat) return;
-            var lat = el.lat != null ? el.lat : (el.center && el.center.lat);
-            var lng = el.lon != null ? el.lon : (el.center && el.center.lon);
-            if (lat == null || lng == null) return;
-            var indoor = D.CATS[cat].indoor;
-            if (cat === 'sports') indoor = t.indoor === 'yes' || t.building != null;
-            out.push(makePlace({
-              name: name, cat: cat, lat: lat, lng: lng, indoor: indoor,
-              hours: t.opening_hours || null,
-              addr: [t['addr:road'], t['addr:district']].filter(Boolean).join(' ') || t['addr:full'] || '',
-              source: 'osm'
-            }));
-          });
-          resolve(out);
+          if (!json || !json.elements) throw new Error('no_elements');
+          osmBest = url;
+          resolve(parseOverpass(json));
         }).catch(function () {
           clearTimeout(timer);
-          attempt();
+          next();
         });
       }
-      attempt();
+      next();
     });
+  }
+
+  /* ---------------- 위키백과 지오서치 ----------------
+     Overpass가 막히거나 결과가 적을 때 쓰는 공개 장소 보조 소스.
+     문서 제목에 놀거리 낱말이 들어간 항목만 골라 씁니다. */
+  var WIKI_RULES = [
+    [/노래방/, 'karaoke'], [/볼링/, 'bowling'], [/당구장/, 'billiards'],
+    [/방탈출|이스케이프/, 'escape'], [/보드게임/, 'boardgame'],
+    [/만화카페|만화방/, 'comic'], [/오락실|게임장/, 'arcade'],
+    [/클라이밍|암벽|볼더링/, 'climbing'], [/스크린골프|다트/, 'darts'],
+    [/영화관|시네마|극장/, 'cinema'],
+    [/미술관|박물관|기념관|전시관|갤러리|아트센터|예술의전당|문학관/, 'exhibition'],
+    [/아쿠아리움|수족관/, 'aquarium'],
+    [/놀이공원|테마파크/, 'theme'],
+    [/전망대/, 'observatory'],
+    [/수영장/, 'pool'],
+    [/스케이트|눈썰매/, 'rink'],
+    [/운동장|경기장|체육관|스타디움|야구장|축구장/, 'sports'],
+    [/시장/, 'market'],
+    [/공원|수목원|정원|유원지/, 'park'],
+    [/등산로|둘레길|산책로/, 'trail']
+  ];
+  var WIKI_SKIP = /초등학교|중학교|고등학교|대학교|유치원|어린이집|성당|교회|사찰|암자|병원|의원|구청|시청|군청|법원|경찰|우체국|아파트|빌딩|타워|그룹|은행|공사|공단|지원청|교육청|세무서|소방서|나들목|비석|사업소|관리소|출장소|주차장|정류장|지하철|터미널|역$|역\s|묘$|학교/;
+
+  function fetchWiki(center, radius) {
+    var url = CFG.WIKI_GEO_API +
+      '?action=query&list=geosearch&gscoord=' + encodeURIComponent(center.lat + '|' + center.lng) +
+      '&gsradius=' + Math.min(10000, Math.round(radius)) +
+      '&gslimit=50&gsnamespace=0&format=json&origin=*';
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, CFG.WIKI_TIMEOUT_MS || 5000);
+
+    return fetch(url, { signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function (j) {
+        var g = (j && j.query && j.query.geosearch) || [];
+        var out = [];
+        g.forEach(function (it) {
+          var title = it.title || '';
+          if (!title || WIKI_SKIP.test(title)) return;
+          var cat = null;
+          for (var i = 0; i < WIKI_RULES.length; i++) {
+            if (WIKI_RULES[i][0].test(title)) { cat = WIKI_RULES[i][1]; break; }
+          }
+          if (!cat) return;
+          out.push(makePlace({
+            id: 'wiki-' + (it.pageid || title),
+            name: title.replace(/\s*\([^)]*\)\s*$/, ''),
+            cat: cat, lat: it.lat, lng: it.lon,
+            hours: null, price: null, addr: '', source: 'wiki'
+          }));
+        });
+        return out;
+      })
+      .catch(function () { clearTimeout(timer); return []; });
   }
 
   /* ---------------- 카카오 로컬 API ---------------- */
@@ -289,72 +383,152 @@
     }).filter(function (p) { return p.dist <= radius; });
   }
 
+  /* ---------------- 반경 단계 ---------------- */
+  function spanSteps(asked) {
+    var steps = [asked], extra = CFG.SPAN_STEPS || [1000, 2000, 3000];
+    extra.forEach(function (s) { if (s > asked) steps.push(s); });
+    return steps;
+  }
+  /* 단계 중 장소가 충분히(>=minCount) 모이는 가장 작은 반경을 고르고,
+     그래도 모자라면 실제로 담을 수 있는 가장 먼 거리까지 반경으로 잡습니다. */
+  function fitSpan(list, steps, minCount) {
+    for (var i = 0; i < steps.length; i++) {
+      if (within(list, steps[i]).length >= minCount) return steps[i];
+    }
+    var far = list.reduce(function (m, p) { return Math.max(m, p.dist || 0); }, steps[0]);
+    for (var j = 0; j < steps.length; j++) {
+      if (steps[j] >= far) return steps[j];
+    }
+    return Math.ceil(far / 100) * 100;
+  }
+  function countSources(list) {
+    var s = { kakao: 0, osm: 0, wiki: 0, preset: 0 };
+    list.forEach(function (p) {
+      if (s[p.source] != null) s[p.source]++;
+      else if (p.source === 'live') s.osm++;
+    });
+    return s;
+  }
+
   /* ---------------- 메인 ---------------- */
   var cache = {};
 
   function load(opts) {
-    var center = opts.center, radius = opts.radius || CFG.DEFAULT_RADIUS;
+    var center = opts.center;
+    var asked = opts.radius || CFG.DEFAULT_RADIUS;
     var region = opts.region || null;
-    var key = [Math.round(center.lat * 1000), Math.round(center.lng * 1000), radius, region ? region.id : 'gps'].join(':');
+    var key = [Math.round(center.lat * 1000), Math.round(center.lng * 1000), asked, region ? region.id : 'gps'].join(':');
 
     if (cache[key] && Date.now() - cache[key].at < 5 * 60 * 1000) {
       return Promise.resolve(cache[key].value);
     }
 
     var notes = [];
+    var steps = spanSteps(asked);
+    var maxSpan = steps[steps.length - 1];
+    var MIN = CFG.MIN_LIVE_PLACES || 4;
     var kakaoReady = !!(CFG.KAKAO_REST_API_KEY || CFG.KAKAO_PROXY_URL);
+    var osmDead = false;
 
     var kakaoJob = kakaoReady
-      ? fetchKakao(center, radius).catch(function () { notes.push('카카오 장소 검색에 실패했어요.'); return []; })
-      : Promise.resolve(null);
+      ? fetchKakao(center, maxSpan).catch(function () { notes.push('카카오 장소 검색에 실패했어요.'); return []; })
+      : Promise.resolve([]);
 
-    var osmJob = fetchOverpass(center, radius).catch(function () {
-      notes.push('실시간 지도(OpenStreetMap) 데이터를 불러오지 못했어요.');
-      return [];
-    });
+    /* markDead: 실패했을 때 이번 불러오기에서 OSM을 포기할지.
+       이름 기반 질의는 실패해도 태그 질의 기회를 남깁니다. */
+    function osmQuery(query, markDead) {
+      if (osmDead) return Promise.resolve([]);
+      return fetchOverpass(query).then(function (list) {
+        if (list === null) {
+          if (markDead !== false) osmDead = true;
+          return [];
+        }
+        return list;
+      });
+    }
+
+    /* 1) 현재 반경에서 태그 기반 검색 → 부족하면 이름 기반·넓은 반경 순으로 보강 */
+    var osmJob = osmQuery(overpassTagsQuery(center.lat, center.lng, Math.max(asked, 1000)))
+      .then(function (first) {
+        var list = measure(dedupe(first), center);
+        if (within(list, maxSpan).length >= MIN) return list;
+        return osmQuery(overpassNameQuery(center.lat, center.lng, Math.min(2000, maxSpan)), false)
+          .then(function (named) {
+            list = measure(dedupe(list.concat(named)), center);
+            if (within(list, maxSpan).length >= MIN) return list;
+            return osmQuery(overpassTagsQuery(center.lat, center.lng, maxSpan)).then(function (wide) {
+              return measure(dedupe(list.concat(wide)), center);
+            });
+          });
+      })
+      .catch(function () { return []; });
 
     return Promise.all([kakaoJob, osmJob]).then(function (res) {
-      var kakao = res[0], osm = res[1] || [];
-      var live = kakao ? dedupe(kakao.concat(osm)) : dedupe(osm);
-      /* 실시간 결과도 현재 위치 기준 거리로 걸러 반경 밖은 버립니다 */
-      live.forEach(function (p) { p.dist = haversine(center.lat, center.lng, p.lat, p.lng); });
-      live = live.filter(function (p) { return p.dist <= radius + 1; });
+      var live = measure(dedupe(res[0].concat(res[1] || [])), center);
+      live = within(live, maxSpan);
 
-      var presetRegion = region;
-      if (!presetRegion) {
-        var near = nearestRegion(center);
-        if (near.dist <= 15000) presetRegion = near.region;
+      if (live.length >= MIN) return { live: live };
+      /* 2) 실시간 결과가 적으면 위키백과 공개 장소를 보강 */
+      return fetchWiki(center, maxSpan).then(function (wiki) {
+        if (wiki.length) notes.push('실시간 지도 결과가 적어 위키백과 공개 장소를 함께 찾았어요.');
+        return { live: measure(dedupe(live.concat(wiki)), center) };
+      });
+    }).then(function (r) {
+      var live = within(r.live, maxSpan);
+      var span = fitSpan(live, steps, MIN);
+      var places = within(live, span);
+      var sources = countSources(places);
+      var presetRegion = null;
+
+      /* 3) 그래도 3곳이 안 되면 가장 가까운 지역 큐레이션으로 보충 */
+      if (places.length < 3) {
+        var target = region;
+        if (!target) {
+          var near = nearestRegion(center);
+          if (near.dist <= (CFG.PRESET_FALLBACK_M || 8000)) target = near.region;
+        }
+        if (target) {
+          var preset = presetPlaces(target, center, CFG.PRESET_FALLBACK_M || 8000);
+          if (preset.length >= 3) {
+            preset.forEach(function (p) { p.source = 'preset'; });
+            places = dedupe(places.concat(preset));
+            measure(places, center);
+            /* 실제로 담긴 장소 기준으로 반경을 다시 계산합니다
+               (프리셋 지역을 직접 고른 경우엔 1km 그대로) */
+            span = Math.max(span, fitSpan(places, steps, MIN));
+            places = within(places, span);
+            sources = countSources(places);
+            presetRegion = target;
+          }
+        }
       }
 
-      var builtin = presetRegion && !kakao
-        ? presetPlaces(presetRegion, center, radius)
-        : [];
+      var liveCount = sources.kakao + sources.osm + sources.wiki;
+      var source;
+      if (!places.length) source = 'empty';
+      else if (sources.kakao >= MIN && !sources.osm && !sources.preset && !sources.wiki) source = 'kakao';
+      else if (sources.preset && !liveCount) source = 'preset';
+      else if (sources.preset) source = 'mixed';
+      else if (sources.kakao) source = 'kakao';
+      else if (sources.osm && sources.wiki) source = 'mixed';
+      else if (sources.wiki) source = 'wiki';
+      else source = 'osm';
 
-      var value;
-      if (kakao && kakao.length >= CFG.MIN_LIVE_PLACES) {
-        value = { places: dedupe(live), source: 'kakao', notes: notes, regionName: presetRegion ? presetRegion.name : '내 위치' };
-      } else if (builtin.length >= 4) {
-        var merged = dedupe(builtin.concat(live));
-        value = {
-          places: merged,
-          source: live.length ? 'mixed' : 'preset',
-          notes: notes,
-          regionName: presetRegion.name,
-          liveCount: live.length
-        };
-      } else if (live.length >= 3) {
-        value = { places: live, source: 'osm', notes: notes, regionName: presetRegion ? presetRegion.name : '내 위치' };
-      } else {
-        value = {
-          places: live,
-          source: 'empty',
-          notes: notes,
-          regionName: presetRegion ? presetRegion.name : '내 위치',
-          fallbackRegion: presetRegion
-        };
-      }
+      if (osmDead && !liveCount) notes.push('실시간 지도(OpenStreetMap) 데이터를 불러오지 못했어요.');
 
-      value.at = Date.now();
+      var value = {
+        places: places,
+        source: source,
+        sources: sources,
+        span: span,
+        askedRadius: asked,
+        steps: steps,
+        notes: notes,
+        liveCount: liveCount,
+        regionName: presetRegion ? presetRegion.name : '',
+        fallbackRegion: presetRegion
+      };
+
       cache[key] = { at: Date.now(), value: value };
       return value;
     });
@@ -363,6 +537,7 @@
   window.HALLE_PLACES = {
     haversine: haversine,
     walkMinutes: walkMinutes,
+    fmtDist: fmtDist,
     openState: openState,
     load: load,
     nearestRegion: nearestRegion,

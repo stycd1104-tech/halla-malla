@@ -16,15 +16,27 @@ window.HALLE_CONFIG = {
   KAKAO_PROXY_URL: '',
 
   /* ---------- 장소 데이터 소스 ----------
-     Overpass(OpenStreetMap) 미러. 앞에서부터 차례로 시도합니다. */
+     Overpass(OpenStreetMap) 미러. 앞에서부터 차례로 시도하며,
+     한 번 성공한 미러를 다음 요청에서 먼저 사용합니다. */
   OVERPASS_ENDPOINTS: [
     'https://overpass-api.de/api/interpreter',
     'https://overpass.kumi.systems/api/interpreter',
-    'https://overpass.private.coffee/api/interpreter'
+    'https://overpass.private.coffee/api/interpreter',
+    'https://overpass.osm.jp/api/interpreter'
   ],
-  OVERPASS_TIMEOUT_MS: 8000,
-  /* 실시간 결과가 이 개수보다 적으면 내장 지역 데이터로 폴백합니다. */
-  MIN_LIVE_PLACES: 6,
+  OVERPASS_TIMEOUT_MS: 7000,    // 미러 한 곳당 기다리는 시간
+  OVERPASS_BUDGET_MS: 12000,    // 미러 전체에 쓰는 총 시간(넘으면 다음 소스로)
+  /* 실시간 결과가 이 개수보다 적으면 위키백과 공개 장소를 보강하고,
+     그래도 부족하면 반경을 넓혀 다시 찾습니다. */
+  MIN_LIVE_PLACES: 4,
+  /* 처음 반경에 장소가 적을 때 순서대로 넓혀 볼 반경(m) */
+  SPAN_STEPS: [1000, 2000, 3000],
+  /* 그래도 없으면 가장 가까운 지역 큐레이션 데이터를 이 거리 안에서만 사용 */
+  PRESET_FALLBACK_M: 8000,
+
+  /* 위키백과 지오서치 (키 불필요, 공개 문서 좌표) */
+  WIKI_GEO_API: 'https://ko.wikipedia.org/w/api.php',
+  WIKI_TIMEOUT_MS: 5000,
 
   /* ---------- 날씨 · 대기질 (Open-Meteo, 키 불필요) ---------- */
   WEATHER_URL: 'https://api.open-meteo.com/v1/forecast',

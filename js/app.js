@@ -29,6 +29,9 @@
     passed: [],
     group: 'all',
     radius: CFG.DEFAULT_RADIUS,
+    span: null,
+    sources: null,
+    geoBusy: false,
     busy: false,
     shared: null
   };
@@ -93,29 +96,83 @@
     startLoad();
   }
 
+  function setLocStatus(msg) {
+    var el = $('#locStatus');
+    if (el) el.textContent = msg || '';
+  }
+
+  function geoMessage(err) {
+    var code = err && err.code;
+    if (code === 1) {
+      return '위치 권한이 거부됐어요. 주소창의 자물쇠(사이트 설정)에서 위치를 ‘허용’으로 바꾼 뒤 다시 눌러 주세요. 아래 지역을 골라도 바로 시작할 수 있어요.';
+    }
+    if (code === 2) {
+      return '기기의 위치 서비스가 꺼져 있거나 위치를 잡지 못했어요. 설정에서 위치(GPS)를 켜고 다시 눌러 주세요.';
+    }
+    return '위치 확인이 시간 안에 끝나지 않았어요. 잠시 뒤 다시 눌러 보거나 아래 지역을 골라 주세요.';
+  }
+
   function askGeo() {
-    var status = $('#locStatus');
+    var btn = $('#geoBtn');
     if (!navigator.geolocation) {
-      if (status) status.textContent = '이 브라우저는 위치 기능을 지원하지 않아요. 아래 지역을 골라 주세요.';
+      setLocStatus('이 브라우저는 위치 기능을 지원하지 않아요. 아래 지역을 골라 주세요.');
       return;
     }
-    if (status) status.textContent = '위치를 확인하는 중… (브라우저 권한 창에서 허용해 주세요)';
-    $('#geoBtn').disabled = true;
-    navigator.geolocation.getCurrentPosition(function (pos) {
-      $('#geoBtn').disabled = false;
-      state.center = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    if (window.isSecureContext === false) {
+      setLocStatus('보안 연결(https)에서만 위치를 쓸 수 있어요. 아래 지역을 골라 주세요.');
+      return;
+    }
+    if (state.geoBusy) return;
+    state.geoBusy = true;
+    if (btn) { btn.disabled = true; btn.classList.add('is-busy'); }
+    setLocStatus('위치를 확인하는 중… 브라우저 권한 창이 뜨면 ‘허용’을 눌러 주세요.');
+
+    var attempt = 'high';
+    var done = false;
+
+    function finish() {
+      done = true;
+      state.geoBusy = false;
+      if (btn) { btn.disabled = false; btn.classList.remove('is-busy'); }
+    }
+
+    function onOk(pos) {
+      if (done) return;
+      var c = pos && pos.coords;
+      if (!c || !isFinite(c.latitude) || !isFinite(c.longitude)) { onErr({ code: 2 }); return; }
+      finish();
+      state.center = { lat: c.latitude, lng: c.longitude };
       state.label = '내 위치';
       state.regionId = null;
+      state.geoAccuracy = c.accuracy || null;
       saveState({ lat: state.center.lat, lng: state.center.lng, regionId: null, geo: true });
-      if (status) status.textContent = '';
+      setLocStatus('');
       startLoad();
-    }, function (err) {
-      $('#geoBtn').disabled = false;
-      var msg = err.code === 1
-        ? '위치 권한이 거부됐어요. 아래 지역을 고르면 바로 시작할 수 있어요.'
-        : '위치를 가져오지 못했어요. 아래 지역을 골라 주세요.';
-      if (status) status.textContent = msg;
-    }, { enableHighAccuracy: false, timeout: 9000, maximumAge: 60000 });
+    }
+
+    function onErr(err) {
+      if (done) return;
+      /* 정확도 우선 시도가 실패하면 네트워크 측위로 한 번 더 시도합니다.
+         (권한 창을 읽는 시간이 길어 타임아웃이 나는 경우를 구제) */
+      if (attempt === 'high' && err && (err.code === 3 || err.code === 2)) {
+        attempt = 'low';
+        setLocStatus('위치를 한 번 더 확인하는 중… (조금 더 걸릴 수 있어요)');
+        navigator.geolocation.getCurrentPosition(onOk, onErr, {
+          enableHighAccuracy: false, timeout: 15000, maximumAge: 300000
+        });
+        return;
+      }
+      finish();
+      setLocStatus(geoMessage(err));
+    }
+
+    try {
+      navigator.geolocation.getCurrentPosition(onOk, onErr, {
+        enableHighAccuracy: true, timeout: 15000, maximumAge: 0
+      });
+    } catch (e) {
+      onErr({ code: 2 });
+    }
   }
 
   /* ---------------- 불러오기 ---------------- */
@@ -154,6 +211,8 @@
     var token = state.loadToken;
     state.index = 0;
     state.weather = null;
+    state.span = null;
+    state.sources = null;
     renderShell();
     renderLoading();
 
@@ -171,7 +230,7 @@
 
     var placesJob = P.load({
       center: state.center,
-      radius: Math.max.apply(null, CFG.RADIUS_OPTIONS),
+      radius: state.radius,
       region: state.regionId ? D.REGIONS.filter(function (r) { return r.id === state.regionId; })[0] : null
     });
 
@@ -181,12 +240,11 @@
       state.weather = weather;
       state.places = data.places || [];
       state.source = data.source;
+      state.sources = data.sources || null;
       state.liveCount = data.liveCount || 0;
       state.notes = data.notes || [];
-      state.regionName = data.regionName || state.label;
-      if (data.source === 'empty' && data.fallbackRegion) {
-        state.label = data.regionName;
-      }
+      state.regionName = data.regionName || '';
+      state.span = data.span || state.radius;
       state.busy = false;
       buildAndRender(hour);
       saveState({ group: state.group, radius: state.radius });
@@ -205,7 +263,7 @@
       hour: hour,
       weather: state.weather,
       group: state.group,
-      radius: state.radius
+      radius: state.span || state.radius
     });
     state.items = E.recommend(state.places, state.ctx);
     state.index = 0;
@@ -238,18 +296,13 @@
     if (line && state.ctx) line.textContent = state.ctx.headline;
 
     var meta = $('#srcNote');
-    if (meta) {
-      var t = '';
-      if (state.source === 'kakao') t = '카카오 로컬 실시간 장소';
-      else if (state.source === 'osm') t = 'OpenStreetMap 실시간 장소 © OpenStreetMap contributors';
-      else if (state.source === 'mixed') t = '지역 큐레이션 + 실시간 지도 ' + (state.liveCount || 0) + '곳';
-      else if (state.source === 'preset') {
-        t = (state.label === '내 위치' && state.regionName ? state.regionName + ' 인근 · ' : '') +
-          '지역 큐레이션 데이터 · 영업시간·가격은 참고용이에요';
-      }
-      else t = '장소 데이터 없음';
-      if (state.notes && state.notes.length && state.source === 'empty') t = state.notes[0];
-      meta.textContent = t;
+    if (meta) meta.textContent = sourceLabel();
+
+    var spanNote = $('#spanNote');
+    if (spanNote) {
+      var sn = spanNoteText();
+      spanNote.textContent = sn;
+      spanNote.hidden = !sn;
     }
 
     $$('[data-group]').forEach(function (b) {
@@ -267,6 +320,40 @@
     if (passedBtn) passedBtn.hidden = state.passed.length === 0;
   }
 
+  /* ---------------- 데이터 출처 · 반경 안내 ---------------- */
+  function sourceLabel() {
+    var s = state.sources;
+    if (!s) {
+      if (state.notes && state.notes.length) return state.notes[0];
+      return state.source === 'preset' ? '지역 큐레이션 데이터 · 영업시간·가격은 참고용이에요' : '';
+    }
+    var parts = [];
+    if (s.kakao) parts.push('카카오 로컬');
+    if (s.osm) parts.push('OpenStreetMap');
+    if (s.wiki) parts.push('위키백과');
+    if (s.preset) parts.push('지역 큐레이션');
+    if (!parts.length) {
+      return (state.notes && state.notes.length) ? state.notes[0] : '장소 데이터 없음';
+    }
+    var t = parts.join(' + ') + ' 장소';
+    if (s.osm) t += ' © OpenStreetMap contributors';
+    if (s.preset) {
+      t += (state.regionName ? ' · ' + state.regionName + ' 기준' : '') + ' 참고용 데이터';
+    }
+    return t;
+  }
+
+  function spanNoteText() {
+    if (!state.ctx || !state.span) return '';
+    if (state.span <= state.radius + 1) return '';
+    var from = P.fmtDist(state.radius), to = P.fmtDist(state.span);
+    if (state.sources && state.sources.preset) {
+      return '주변 ' + from + ' 안에 등록된 장소가 적어, 가장 가까운 지역' +
+        (state.regionName ? '(' + state.regionName + ')' : '') + ' 데이터를 ' + to + '까지 넓혀 보여드려요.';
+    }
+    return '주변 ' + from + ' 안에 등록된 장소가 적어 ' + to + '까지 넓혀 찾았어요.';
+  }
+
   /* ---------------- 카드 ---------------- */
   function renderLoading() {
     var deck = $('#deck');
@@ -275,7 +362,7 @@
       '<div class="card card--loading" aria-busy="true">' +
       '<div class="skel skel--sm"></div><div class="skel skel--emoji"></div>' +
       '<div class="skel skel--lg"></div><div class="skel skel--md"></div>' +
-      '<p class="loading-note">주변 1km의 놀거리를 찾고 있어요…</p>' +
+      '<p class="loading-note">주변 ' + P.fmtDist(state.radius) + '의 놀거리를 찾고 있어요…</p>' +
       '</div>';
     var prog = $('#progress');
     if (prog) prog.textContent = '';
@@ -332,7 +419,10 @@
 
     if (state.items.length === 0) {
       renderEmpty('조건에 맞는 곳을 찾지 못했어요',
-        state.notes.length ? state.notes[0] : '반경을 1km로 넓히거나 동행 조건을 바꿔 보세요.');
+        (state.notes && state.notes.length) ? state.notes[0]
+          : (state.span && state.span > state.radius
+            ? '주변 ' + P.fmtDist(state.span) + '까지 넓혔지만 등록된 장소가 없었어요. 지역을 골라 보세요.'
+            : '반경을 넓히거나 동행 조건을 바꿔 보세요.'));
       return;
     }
     if (state.index >= state.items.length) {
@@ -365,7 +455,7 @@
     $('#emptyTitle').textContent = title;
     $('#emptyDesc').textContent = desc;
     var again = $('#emptyAgain');
-    if (again) again.textContent = state.passed.length ? '말래한 곳 보기' : '조건 바꾸기';
+    if (again) again.textContent = state.passed.length ? '말래한 곳 보기' : '지역 다시 고르기';
     toggleActions(false);
     var prog = $('#progress');
     if (prog) prog.textContent = '';
@@ -438,17 +528,96 @@
   }
 
   /* ---------------- 상세 ---------------- */
-  function mapsLinks(p) {
-    var o = state.center || { lat: p.lat, lng: p.lng };
-    var name = encodeURIComponent(p.name);
-    var origin = encodeURIComponent(state.label === '내 위치' ? '내 위치' : state.label);
-    return {
-      kakao: 'https://map.kakao.com/link/from/' + origin + ',' + o.lat + ',' + o.lng + '/to/' + name + ',' + p.lat + ',' + p.lng,
-      kakaoMap: 'https://map.kakao.com/link/map/' + name + ',' + p.lat + ',' + p.lng,
-      naver: 'https://map.naver.com/p/directions/' + o.lng + ',' + o.lat + ',' + origin +
-        '/' + p.lng + ',' + p.lat + ',' + name + '/-/walk',
-      naverMap: 'https://map.naver.com/p/search/' + name
+  /* ---------------- 지도 앱으로 열기 ----------------
+     모바일에서는 카카오맵·네이버지도 앱을 열고(안드로이드는 intent URL로
+     미설치 시 웹 fallback), 데스크톱에서는 웹 지도로 엽니다.
+     길찾기는 출발지를 넘기지 않아 지도 앱이 현재 위치를 출발지로 씁니다. */
+
+  function mapTargets(p) {
+    var lat = Number(p.lat).toFixed(6);
+    var lng = Number(p.lng).toFixed(6);
+    var nm = encodeURIComponent(p.name || '');
+    /* 네이버 지도 스킴의 appname: 모바일 웹에서는 페이지 주소를 넣습니다 */
+    var app = encodeURIComponent(CFG.SITE_URL || 'halla-malle');
+    var out = {
+      kakaoMap: {
+        web: 'https://map.kakao.com/link/map/' + nm + ',' + lat + ',' + lng,
+        app: 'kakaomap://look?p=' + lat + ',' + lng,
+        data: 'look?p=' + lat + ',' + lng,
+        intentTail: '#Intent;scheme=kakaomap;package=net.daum.android.map;S.browser_fallback_url='
+      },
+      kakaoRoute: {
+        web: 'https://map.kakao.com/link/to/' + nm + ',' + lat + ',' + lng,
+        app: 'kakaomap://route?ep=' + lat + ',' + lng + '&by=foot',
+        data: 'route?ep=' + lat + ',' + lng + '&by=foot',
+        intentTail: '#Intent;scheme=kakaomap;package=net.daum.android.map;S.browser_fallback_url='
+      },
+      naverRoute: {
+        web: 'https://map.naver.com/p/directions/-/' + lng + ',' + lat + ',' + nm + '/-/walk',
+        app: 'nmap://route/walk?dlat=' + lat + '&dlng=' + lng + '&dname=' + nm + '&appname=' + app,
+        data: 'route/walk?dlat=' + lat + '&dlng=' + lng + '&dname=' + nm + '&appname=' + app,
+        intentTail: '#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;S.browser_fallback_url='
+      },
+      naverPlace: {
+        web: 'https://map.naver.com/p/search/' + nm,
+        app: 'nmap://place?lat=' + lat + '&lng=' + lng + '&name=' + nm + '&appname=' + app,
+        data: 'place?lat=' + lat + '&lng=' + lng + '&name=' + nm + '&appname=' + app,
+        intentTail: '#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;S.browser_fallback_url='
+      }
     };
+    Object.keys(out).forEach(function (k) {
+      out[k].intent = 'intent://' + out[k].data + out[k].intentTail + encodeURIComponent(out[k].web) + ';end';
+    });
+    return out;
+  }
+
+  function navAnchor(cls, target, p, label) {
+    var t = mapTargets(p)[target];
+    return '<a class="' + cls + '" href="' + t.web + '" data-nav="' + target +
+      '" data-lat="' + Number(p.lat).toFixed(6) + '" data-lng="' + Number(p.lng).toFixed(6) +
+      '" data-name="' + esc(p.name || '') + '" target="_blank" rel="noopener">' + label + '</a>';
+  }
+
+  function mobileOS() {
+    var ua = navigator.userAgent || '';
+    if (/Android/i.test(ua)) return 'android';
+    if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+    if (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) return 'ios';
+    return '';
+  }
+
+  function handleNav(e, a) {
+    var os = mobileOS();
+    var t = a.__nav;
+    if (!os || !t) return;            // 데스크톱: 웹 지도 링크 그대로
+    e.preventDefault();
+    if (os === 'android') {
+      location.href = t.intent || t.app;
+      return;
+    }
+    /* iOS: 앱 스킴을 먼저 시도하고, 앱이 없어 페이지가 남아 있으면 웹 지도로 */
+    var timer = setTimeout(function () {
+      if (document.visibilityState === 'visible') location.href = a.getAttribute('href');
+    }, 1600);
+    var stop = function () { if (document.hidden) clearTimeout(timer); };
+    document.addEventListener('visibilitychange', stop, { once: true });
+    window.addEventListener('pagehide', stop, { once: true });
+    location.href = t.app;
+  }
+
+  function bindNav(root) {
+    $$('[data-nav]', root || document).forEach(function (a) {
+      if (a.__navBound) return;
+      a.__navBound = true;
+      var target = a.getAttribute('data-nav');
+      var p = {
+        lat: parseFloat(a.getAttribute('data-lat')),
+        lng: parseFloat(a.getAttribute('data-lng')),
+        name: a.getAttribute('data-name') || ''
+      };
+      a.__nav = mapTargets(p)[target] || null;
+      a.addEventListener('click', function (e) { handleNav(e, a); });
+    });
   }
 
   function sharePayload(p) {
@@ -474,7 +643,6 @@
     var p = item.place;
     var cat = D.CATS[p.cat];
     var open = p.open || P.openState(p, new Date());
-    var links = mapsLinks(p);
     var share = sharePayload(p);
     var shareUrl = location.origin + location.pathname + '#p=' + encodePayload(share);
 
@@ -497,10 +665,11 @@
       item.allReasons.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') +
       '</ul><p class="tip">💡 ' + esc(cat.tip) + '</p></section>' +
       '<div class="route">' +
-      '<a class="btn btn--kakao" href="' + links.kakao + '" target="_blank" rel="noopener">카카오맵 길찾기</a>' +
-      '<a class="btn btn--naver" href="' + links.naver + '" target="_blank" rel="noopener">네이버지도 길찾기</a>' +
-      '<a class="btn btn--ghost" href="' + links.kakaoMap + '" target="_blank" rel="noopener">지도에서 보기</a>' +
+      navAnchor('btn btn--kakao', 'kakaoRoute', p, '카카오맵 길찾기') +
+      navAnchor('btn btn--naver', 'naverRoute', p, '네이버지도 길찾기') +
+      navAnchor('btn btn--ghost', 'kakaoMap', p, '지도에서 보기') +
       '</div>' +
+      '<p class="route-hint">휴대폰에서는 카카오맵·네이버지도 앱으로 바로 열리고, 길찾기 출발지는 앱이 잡는 현재 위치예요.</p>' +
       '<button type="button" class="btn btn--primary full" id="sharePlaceBtn">💬 여기 갈래? 하고 보내기</button>' +
       '<div class="detail__actions">' +
       '<button type="button" class="btn btn--soft" id="backToDeck">다른 곳도 볼래</button>' +
@@ -510,6 +679,7 @@
     $('#sharePlaceBtn').addEventListener('click', function () {
       sharePlace(p, shareUrl);
     });
+    bindNav($('#detailBody'));
     $('#backToDeck').addEventListener('click', function () {
       state.index++;
       show('deck');
@@ -610,10 +780,8 @@
       '<p class="shared__addr">' + esc(data.a || '') + '</p>' +
       '</div>' +
       '<div class="route">' +
-      '<a class="btn btn--kakao" target="_blank" rel="noopener" href="https://map.kakao.com/link/map/' +
-      encodeURIComponent(data.n) + ',' + data.lat + ',' + data.lng + '">카카오맵에서 보기</a>' +
-      '<a class="btn btn--naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/' +
-      encodeURIComponent(data.n) + '">네이버지도에서 보기</a>' +
+      navAnchor('btn btn--kakao', 'kakaoMap', { name: data.n, lat: data.lat, lng: data.lng }, '카카오맵에서 보기') +
+      navAnchor('btn btn--naver', 'naverPlace', { name: data.n, lat: data.lat, lng: data.lng }, '네이버지도에서 보기') +
       '</div>' +
       '<button type="button" class="btn btn--primary full" id="sharedStart">내 주변에서 찾아보기</button>';
 
@@ -622,6 +790,7 @@
       state.shared = null;
       show('loc');
     });
+    bindNav(box);
     show('shared');
     return true;
   }
@@ -640,6 +809,7 @@
     $$('[data-radius]').forEach(function (b) {
       b.addEventListener('click', function () {
         state.radius = parseInt(b.getAttribute('data-radius'), 10);
+        state.span = null;
         if (state.ctx) buildAndRender(currentHourOverride());
         else renderShell();
         saveState({ radius: state.radius });
@@ -726,6 +896,7 @@
     setRadius: function (r) { state.radius = r; buildAndRender(currentHourOverride()); },
     renderDeck: renderDeck,
     shareUrl: function (p) { return location.origin + location.pathname + '#p=' + encodePayload(sharePayload(p)); },
+    mapTargets: mapTargets,
     show: show
   };
 

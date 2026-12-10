@@ -270,6 +270,7 @@ h1 em {
 .btn--primary { background: var(--coral); color: #fff; }
 .btn--primary:hover { background: var(--coral-deep); }
 .btn--geo { width: 100%; padding: 15px; font-size: 1.03rem; }
+.btn--geo.is-busy { opacity: .7; cursor: progress; }
 .btn--ghost { background: var(--paper); }
 .btn--soft { background: var(--mint); }
 .btn--yes {
@@ -433,6 +434,25 @@ h1 em {
   font-weight: 700;
   color: var(--coral-deep);
   line-height: 1.5;
+}
+
+.route-hint {
+  margin: 8px 0 0;
+  font-size: .72rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+
+.span-note {
+  margin: 8px 0 0;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #FFF1DC;
+  border: 1.5px dashed #E9B775;
+  font-size: .8rem;
+  line-height: 1.5;
+  color: #7A4B12;
 }
 
 .filters {
