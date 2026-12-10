@@ -200,12 +200,9 @@ h1 em {
 }
 .preset-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   margin-top: 16px;
-  padding-bottom: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
 }
 .preset-tabs::-webkit-scrollbar { display: none; }
 .chip--group {
@@ -214,7 +211,7 @@ h1 em {
   align-items: center;
   gap: 1px;
   flex: 0 0 auto;
-  padding: 7px 12px;
+  padding: 6px 11px;
   background: #fff;
   border: 2px solid #E2D6C4;
   border-radius: 999px;
@@ -222,8 +219,8 @@ h1 em {
   color: var(--ink);
   transition: background .15s ease, border-color .15s ease, transform .08s ease;
 }
-.chip--group b { font-size: .82rem; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
-.chip--group span { font-size: .66rem; color: var(--muted); }
+.chip--group b { font-size: .8rem; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
+.chip--group span { font-size: .64rem; color: var(--muted); white-space: nowrap; }
 .chip--group:hover { background: var(--coral-soft); }
 .chip--group.is-on {
   background: var(--coral);
@@ -1043,6 +1040,12 @@ h1 em {
 .article figcaption { font-size: .72rem; color: var(--muted); margin-top: 4px; }
 
 /* ---------------- 반응형 ---------------- */
+@media (max-width: 400px) {
+  .preset-tabs { gap: 5px; }
+  .chip--group { padding: 5px 9px; }
+  .chip--group b { font-size: .74rem; }
+  .chip--group span { font-size: .6rem; }
+}
 @media (min-width: 560px) {
   .preset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
