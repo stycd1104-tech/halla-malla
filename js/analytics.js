@@ -71,6 +71,14 @@
     if (!shouldTryVercel() || state.vaRequested) return;
     state.vaRequested = true;
     var src = '/_vercel/insights/script.js';
+    var KEY = 'halle-malle:va-off';
+
+    /* 한 번 404를 확인했으면 1시간 동안은 다시 찌르지 않습니다
+       (Analytics 미활성 배포에서 매 페이지 404 요청이 쌓이지 않도록) */
+    try {
+      var off = +localStorage.getItem(KEY);
+      if (off && Date.now() - off < 3600000) return;
+    } catch (e) { }
 
     /* 스크립트가 없는 환경(로컬·Analytics 미활성)에서는 404 콘솔 에러가 남습니다.
        그래서 한 번 받아 보고, 정상적인 자바스크립트일 때만 <script> 로 넣습니다. */
@@ -83,7 +91,11 @@
       })
       .catch(function () { return false; })
       .then(function (ok) {
-        if (!ok) return;
+        if (!ok) {
+          try { localStorage.setItem(KEY, String(Date.now())); } catch (e) { }
+          return;
+        }
+        try { localStorage.removeItem(KEY); } catch (e) { }
         var s = document.createElement('script');
         s.src = src;
         s.async = true;
