@@ -263,7 +263,8 @@
       hour: hour,
       weather: state.weather,
       group: state.group,
-      radius: state.span || state.radius
+      radius: state.span || state.radius,
+      requested: state.radius
     });
     state.items = E.recommend(state.places, state.ctx);
     state.index = 0;

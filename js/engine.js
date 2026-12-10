@@ -66,6 +66,7 @@
       pmBad: pmBad, clear: clear, clearDay: clearDay,
       group: opts.group || 'all',
       radius: opts.radius || 1000,
+      requested: opts.requested || opts.radius || 1000,
       weather: wx,
       headline: headline,
       label: bits.join(' · ')
@@ -88,6 +89,9 @@
 
     /* 거리 */
     s += 30 * Math.max(0, 1 - d / (ctx.radius * 1.15));
+    /* 자동 확장으로 들어온, 요청 반경(1km/500m)을 넘는 먼 곳은 순위를 뒤로 밀어 둡니다 */
+    var near = ctx.requested || ctx.radius;
+    if (d > near) s -= Math.min(70, (d - near) / 40);
     if (d <= 350) reasons.push('도보 ' + walk + '분, ' + Math.round(d / 10) * 10 + 'm');
     else if (d <= 700) reasons.push('걸어서 ' + walk + '분이면 도착해요');
 
