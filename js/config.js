@@ -7,15 +7,21 @@ window.HALLE_CONFIG = {
   SITE_URL: 'https://halla-malla.vercel.app',   // 배포 후 실제 도메인으로 바꾸세요
   CONTACT_EMAIL: 'contact@example.com',         // 운영자 문의 이메일
 
-  /* ---------- 카카오 로컬 API (선택) ----------
-     REST API 키를 넣으면 실시간 카카오 장소 검색으로 자동 전환됩니다.
-     브라우저에서 직접 호출이 막히는 경우(CORS)에는 KAKAO_PROXY_URL 에
-     키를 숨긴 서버리스 프록시 주소를 넣으세요. README 3장 참고.
-     예) KAKAO_PROXY_URL: '/api/kakao?path=search/keyword' */
+  /* ---------- 크리스마스 에디션: 큐레이션 전용 ----------
+     일반 카페·공원·PC방 같은 평범한 장소가 섞이지 않도록
+     실시간 외부 POI 검색(카카오·Overpass·위키백과)을 사용하지 않고
+     js/data.js 의 검증된 크리스마스 특별 장소만 사용합니다. */
+  CURATED_ONLY: true,
+  /* 요청 반경 안에 큐레이션 장소가 이 개수보다 적으면 2km → 3km → 5km →
+     가장 가까운 권역 범위로 단계적으로 넓혀 보여줍니다. */
+  MIN_CURATED_PLACES: 3,
+
+  /* ---------- 카카오 로컬 API (크리스마스 에디션에서는 미사용) ----------
+     CURATED_ONLY: false 로 되돌릴 때만 사용합니다. */
   KAKAO_REST_API_KEY: '',
   KAKAO_PROXY_URL: '',
 
-  /* ---------- 장소 데이터 소스 ----------
+  /* ---------- 장소 데이터 소스 (크리스마스 에디션에서는 미사용) ----------
      Overpass(OpenStreetMap) 미러. 앞에서부터 차례로 시도하며,
      한 번 성공한 미러를 다음 요청에서 먼저 사용합니다. */
   OVERPASS_ENDPOINTS: [
@@ -49,7 +55,7 @@ window.HALLE_CONFIG = {
   DEFAULT_RADIUS: 1000,       // m
   RADIUS_OPTIONS: [500, 1000],
   WALK_SPEED_M_PER_MIN: 67,   // 도보 4km/h
-  STORAGE_KEY: 'halle-malle:v1',
+  STORAGE_KEY: 'halle-malle:xmas-2026',
 
   /* ---------- 익명 이용 통계 (js/analytics.js) ----------
      VERCEL_ANALYTICS: 'auto' | true | false

@@ -4,22 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>페이지를 찾을 수 없어요 (404) | 할래말래</title>
-<meta name="description" content="찾으시는 페이지가 없습니다. 할래말래에서 내 주변 놀거리를 다시 찾아보세요.">
+<meta name="description" content="찾으시는 페이지가 없습니다. 할래말래 Christmas에서 내 주변 크리스마스 스팟을 다시 찾아보세요.">
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#fff8ec">
+<meta name="theme-color" content="#165B33">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-site="halla-malla.vercel.app">
+<body data-site="halla-malla.vercel.app" data-edition="christmas">
+
+<canvas id="snow" aria-hidden="true"></canvas>
 
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="brand" href="./"><span class="brand__mark" aria-hidden="true">?</span><span class="brand__text">할래말래</span></a>
+    <a class="brand" href="./"><span class="brand__mark" aria-hidden="true">?</span><span class="brand__text">할래말래 <small>Christmas</small></span></a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="./">놀거리 찾기</a>
+      <a href="./">크리스마스 찾기</a>
       <a href="guides.html">가이드</a>
       <a href="about.html">소개</a>
       <a href="contact.html">문의</a>
@@ -33,7 +35,7 @@
     <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:400;margin:8px 0 4px">길을 잃었어요 (404)</h2>
     <p>주소가 바뀌었거나, 페이지가 사라졌을 수 있어요. 놀거리 찾기로 돌아가면 바로 다시 고를 수 있습니다.</p>
     <div class="empty__actions">
-      <a class="btn btn--primary" href="./">놀거리 찾기</a>
+      <a class="btn btn--primary" href="./">크리스마스 찾기</a>
       <a class="btn btn--ghost" href="guides.html">가이드 보기</a>
     </div>
   </section>
@@ -51,10 +53,11 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-brand"><span class="brand__mark" aria-hidden="true">?</span> 할래말래</div>
-    <p>© 2026 할래말래. All rights reserved.</p>
+    <div class="footer-brand"><span class="brand__mark" aria-hidden="true">?</span> 할래말래 <small>Christmas</small></div>
+    <p>© 2026 할래말래 Christmas Edition. All rights reserved.</p>
   </div>
 </footer>
 <script src="js/analytics.js" defer></script>
+<script src="js/snow.js"></script>
 </body>
 </html>

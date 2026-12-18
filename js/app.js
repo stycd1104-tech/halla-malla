@@ -35,6 +35,7 @@
     index: 0,
     passed: [],
     group: 'all',
+    cat: 'all',
     radius: CFG.DEFAULT_RADIUS,
     span: null,
     sources: null,
@@ -283,6 +284,8 @@
     if (groupParam && ['all', 'solo', 'date', 'group'].indexOf(groupParam) !== -1) state.group = groupParam;
     var rParam = params.get('radius');
     if (rParam && CFG.RADIUS_OPTIONS.indexOf(parseInt(rParam, 10)) !== -1) state.radius = parseInt(rParam, 10);
+    var cParam = params.get('cat');
+    if (cParam && (cParam === 'all' || D.CATS[cParam])) state.cat = cParam;
 
     var wxJob = wxParam
       ? Promise.resolve(fakeWeather(wxParam, hour == null ? new Date().getHours() : hour))
@@ -326,7 +329,15 @@
       radius: state.span || state.radius,
       requested: state.radius
     });
-    state.items = E.recommend(state.places, state.ctx);
+    var pool = state.cat === 'all' ? state.places
+      : state.places.filter(function (p) { return p.cat === state.cat; });
+    if (state.cat !== 'all') {
+      /* 카테고리 필터는 권역 전체(최대 15km)에서 찾아, 1km 안에 없는 카테고리도 보여줍니다 */
+      var far = 0;
+      pool.forEach(function (p) { if (p.dist != null && p.dist > far) far = p.dist; });
+      state.ctx.radius = Math.max(state.ctx.radius, Math.ceil(far) + 1);
+    }
+    state.items = E.recommend(pool, state.ctx);
     state.index = 0;
     state.passed = [];
     renderShell();
@@ -374,6 +385,10 @@
       b.classList.toggle('is-on', parseInt(b.getAttribute('data-radius'), 10) === state.radius);
       b.setAttribute('aria-pressed', parseInt(b.getAttribute('data-radius'), 10) === state.radius ? 'true' : 'false');
     });
+    $$('[data-cat]').forEach(function (b) {
+      b.classList.toggle('is-on', b.getAttribute('data-cat') === state.cat);
+      b.setAttribute('aria-pressed', b.getAttribute('data-cat') === state.cat ? 'true' : 'false');
+    });
 
     var passedLabel = $('#passedCount');
     if (passedLabel) passedLabel.textContent = state.passed.length;
@@ -384,35 +399,30 @@
   /* ---------------- 데이터 출처 · 반경 안내 ---------------- */
   function sourceLabel() {
     var s = state.sources;
-    if (!s) {
+    if (!s || !s.preset) {
       if (state.notes && state.notes.length) return state.notes[0];
-      return state.source === 'preset' ? '지역 큐레이션 데이터 · 영업시간·가격은 참고용이에요' : '';
+      return '';
     }
-    var parts = [];
-    if (s.kakao) parts.push('카카오 로컬');
-    if (s.osm) parts.push('OpenStreetMap');
-    if (s.wiki) parts.push('위키백과');
-    if (s.preset) parts.push('지역 큐레이션');
-    if (!parts.length) {
-      return (state.notes && state.notes.length) ? state.notes[0] : '장소 데이터 없음';
-    }
-    var t = parts.join(' + ') + ' 장소';
-    if (s.osm) t += ' © OpenStreetMap contributors';
-    if (s.preset) {
-      t += (state.regionName ? ' · ' + state.regionName + ' 기준' : '') + ' 참고용 데이터';
-    }
-    return t;
+    return '검증된 크리스마스 큐레이션' + (state.regionName ? ' · ' + state.regionName + ' 기준' : '') +
+      ' · 영업시간·운영기간·가격은 참고용이에요';
   }
 
   function spanNoteText() {
     if (!state.ctx || !state.span) return '';
+    if (state.cat && state.cat !== 'all') {
+      var cat = D.CATS[state.cat];
+      var far = 0;
+      state.items.forEach(function (it) { if (it.place.dist > far) far = it.place.dist; });
+      if (far > state.radius + 1) {
+        return '‘' + (cat ? cat.label : '선택한 카테고리') + '’만 모아 ' +
+          (state.regionName ? state.regionName + ' 권역' : '가까운 권역') + ' 전체에서 거리순으로 보여드려요.';
+      }
+      return '';
+    }
     if (state.span <= state.radius + 1) return '';
     var from = P.fmtDist(state.radius), to = P.fmtDist(state.span);
-    if (state.sources && state.sources.preset) {
-      return '주변 ' + from + ' 안에 등록된 장소가 적어, 가장 가까운 지역' +
-        (state.regionName ? '(' + state.regionName + ')' : '') + ' 데이터를 ' + to + '까지 넓혀 보여드려요.';
-    }
-    return '주변 ' + from + ' 안에 등록된 장소가 적어 ' + to + '까지 넓혀 찾았어요.';
+    return '주변 ' + from + ' 안에 크리스마스 스팟이 적어' +
+      (state.regionName ? ' ' + state.regionName + ' 권역' : '') + ' 기준으로 ' + to + '까지 넓혀 보여드려요.';
   }
 
   /* ---------------- 카드 ---------------- */
@@ -423,7 +433,7 @@
       '<div class="card card--loading" aria-busy="true">' +
       '<div class="skel skel--sm"></div><div class="skel skel--emoji"></div>' +
       '<div class="skel skel--lg"></div><div class="skel skel--md"></div>' +
-      '<p class="loading-note">주변 ' + P.fmtDist(state.radius) + '의 놀거리를 찾고 있어요…</p>' +
+      '<p class="loading-note">주변 ' + P.fmtDist(state.radius) + '의 크리스마스 스팟을 찾고 있어요…</p>' +
       '</div>';
     var prog = $('#progress');
     if (prog) prog.textContent = '';
@@ -442,6 +452,7 @@
     var cat = D.CATS[p.cat];
     var open = p.open || P.openState(p, new Date());
     var tone = open.tone;
+    var price = p.price != null ? p.price : cat.price;
     return '<article class="card' + (i === 0 ? ' card--top' : ' card--behind') + '" data-i="' + i + '" data-id="' + p.id + '"' +
       ' aria-hidden="' + (i === 0 ? 'false' : 'true') + '">' +
       '<div class="card__bar">' +
@@ -451,9 +462,9 @@
       '<div class="card__emoji" aria-hidden="true">' + cat.emoji + '</div>' +
       '<h2 class="card__name">' + esc(p.name) + '</h2>' +
       '<p class="card__meta"><span>🚶 도보 ' + item.walk + '분</span><span>·</span><span>' +
-      (cat.price === 0 ? '무료' : '1인 ' + won(cat.price)) + '</span><span>·</span><span>' +
+      (price === 0 ? '무료' : '1인 ' + won(price)) + '</span><span>·</span><span>' +
       Math.round(p.dist) + 'm</span></p>' +
-      '<p class="card__desc">' + esc(cat.desc) + '</p>' +
+      '<p class="card__point"><span class="card__point-tag">' + cat.emoji + ' 크리스마스 포인트</span>' + esc(p.point || cat.desc) + '</p>' +
       '<ul class="card__why">' + item.reasons.map(function (r) {
         return '<li>' + esc(r) + '</li>';
       }).join('') + '</ul>' +
@@ -479,17 +490,19 @@
     if (cnt) cnt.textContent = state.passed.length;
 
     if (state.items.length === 0) {
-      renderEmpty('조건에 맞는 곳을 찾지 못했어요',
+      renderEmpty('조건에 맞는 크리스마스 스팟이 없어요',
         (state.notes && state.notes.length) ? state.notes[0]
-          : (state.span && state.span > state.radius
-            ? '주변 ' + P.fmtDist(state.span) + '까지 넓혔지만 등록된 장소가 없었어요. 지역을 골라 보세요.'
-            : '반경을 넓히거나 동행 조건을 바꿔 보세요.'));
+          : (state.cat && state.cat !== 'all'
+            ? '이 권역에는 ‘' + (D.CATS[state.cat] ? D.CATS[state.cat].label : state.cat) + '’ 스팟이 없어요. 다른 카테고리나 지역을 골라 보세요.'
+            : (state.span && state.span > state.radius
+              ? '주변 ' + P.fmtDist(state.span) + '까지 넓혔지만 등록된 장소가 없었어요. 지역을 골라 보세요.'
+              : '반경을 넓히거나 동행 조건을 바꿔 보세요.')));
       return;
     }
     if (state.index >= state.items.length) {
-      renderEmpty('후보를 다 봤어요 🃏',
+      renderEmpty('크리스마스 스팟을 다 봤어요 🎄',
         state.passed.length
-          ? '말래한 ' + state.passed.length + '곳을 다시 볼 수 있어요. 마음에 드는 곳이 없었다면 조건을 바꿔 보세요.'
+          ? '말래한 ' + state.passed.length + '곳을 다시 볼 수 있어요. 마음에 드는 곳이 없었다면 카테고리나 조건을 바꿔 보세요.'
           : '조건을 조금 바꾸면 새로운 곳이 나와요.');
       return;
     }
@@ -696,7 +709,8 @@
     var cat = D.CATS[p.cat];
     return {
       n: p.name, c: p.cat, lat: p.lat, lng: p.lng, a: p.addr || '',
-      w: P.walkMinutes(p.dist || 0), p: cat.price, t: cat.label
+      w: P.walkMinutes(p.dist || 0), p: (p.price != null ? p.price : cat.price), t: cat.label,
+      x: p.point || ''
     };
   }
   function encodePayload(o) {
@@ -717,6 +731,7 @@
     var open = p.open || P.openState(p, new Date());
     var share = sharePayload(p);
     var shareUrl = location.origin + location.pathname + '#p=' + encodePayload(share);
+    var price = p.price != null ? p.price : cat.price;
 
     var box = $('#detailBody');
     if (!box) return;
@@ -727,15 +742,16 @@
       '<h2 class="detail__name">' + esc(p.name) + '</h2>' +
       '<span class="card__open card__open--' + open.tone + '">' + open.label + '</span></div>' +
       '</div>' +
+      '<p class="detail__point"><span class="card__point-tag">' + cat.emoji + ' 크리스마스 포인트</span>' + esc(p.point || cat.desc) + '</p>' +
       '<dl class="facts">' +
       '<div><dt>도보</dt><dd>' + item.walk + '분<small>' + Math.round(p.dist) + 'm</small></dd></div>' +
-      '<div><dt>1인 예상</dt><dd>' + (cat.price === 0 ? '무료' : won(cat.price)) + '<small>' + cat.minutes + '분 기준</small></dd></div>' +
+      '<div><dt>1인 예상</dt><dd>' + (price === 0 ? '무료' : won(price)) + '<small>' + cat.minutes + '분 기준</small></dd></div>' +
       '<div><dt>걸리는 시간</dt><dd>' + cat.minutes + '분<small>체류 기준</small></dd></div>' +
       '<div><dt>지금</dt><dd>' + (open.known ? (open.open ? '영업 중' : '영업 종료') : '확인 필요') + '<small>' + (p.hours || '방문 전 확인') + '</small></dd></div>' +
       '</dl>' +
       '<section class="detail__why"><h3>왜 이곳을 골랐나요?</h3><ul>' +
       item.allReasons.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') +
-      '</ul><p class="tip">💡 ' + esc(cat.tip) + '</p></section>' +
+      '</ul><p class="tip">💡 ' + esc(cat.tip) + '</p><p class="tip tip--warn">🎄 크리스마스 장식과 운영기간은 매장·행사 사정에 따라 달라질 수 있으니 방문 전에 인스타그램·공식 안내를 한 번 더 확인해 주세요.</p></section>' +
       '<div class="route">' +
       navAnchor('btn btn--kakao', 'kakaoRoute', p, '카카오맵 길찾기') +
       navAnchor('btn btn--naver', 'naverRoute', p, '네이버지도 길찾기') +
@@ -767,7 +783,7 @@
 
   function sharePlace(p, url) {
     var cat = D.CATS[p.cat];
-    var text = '여기 갈래? ' + p.name + ' (' + cat.label + ') · 도보 ' + P.walkMinutes(p.dist || 0) + '분';
+    var text = '여기 갈래? 🎄 ' + p.name + ' (' + cat.label + ') · 도보 ' + P.walkMinutes(p.dist || 0) + '분' + (p.point ? ' · ' + p.point : '');
     if (navigator.share) {
       track('share_click', { method: 'share' });
       navigator.share({ title: '할래말래 — ' + p.name, text: text, url: url })
@@ -852,6 +868,7 @@
       '<h2 class="card__name">' + esc(data.n) + '</h2>' +
       '<p class="card__meta"><span>🚶 도보 ' + (data.w || 1) + '분</span><span>·</span><span>' +
       (cat.price ? '1인 ' + won(cat.price) : '무료') + '</span></p>' +
+      (data.x ? '<p class="card__point"><span class="card__point-tag">🎄 크리스마스 포인트</span>' + esc(data.x) + '</p>' : '') +
       '<p class="shared__addr">' + esc(data.a || '') + '</p>' +
       '</div>' +
       '<div class="route">' +
@@ -890,6 +907,16 @@
         else renderShell();
         saveState({ radius: state.radius });
         track('filter_change', { companion: state.group, radius: state.radius });
+      });
+    });
+    $$('[data-cat]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.cat = b.getAttribute('data-cat') || 'all';
+        /* 카테고리 필터는 반경 확장 결과(state.span)를 유지한 채 권역 전체에서 찾습니다 */
+        if (state.ctx) buildAndRender(currentHourOverride());
+        else renderShell();
+        saveState({ cat: state.cat });
+        track('filter_change', { category: state.cat });
       });
     });
 
@@ -936,6 +963,9 @@
     var rParam = params.get('radius');
     if (rParam && CFG.RADIUS_OPTIONS.indexOf(parseInt(rParam, 10)) !== -1) state.radius = parseInt(rParam, 10);
     else if (saved.radius) state.radius = saved.radius;
+    var cParam = params.get('cat');
+    if (cParam && (cParam === 'all' || D.CATS[cParam])) state.cat = cParam;
+    else if (saved.cat && (saved.cat === 'all' || D.CATS[saved.cat])) state.cat = saved.cat;
 
     if (regionParam) {
       var region = D.REGIONS.filter(function (r) { return r.id === regionParam; })[0];
@@ -971,6 +1001,7 @@
     pass: pass, choose: choose, openDetail: openDetail,
     selectRegion: selectRegion, askGeo: askGeo,
     setGroup: function (g) { state.group = g; buildAndRender(currentHourOverride()); },
+    setCat: function (c) { state.cat = c; buildAndRender(currentHourOverride()); },
     setRadius: function (r) { state.radius = r; buildAndRender(currentHourOverride()); },
     renderDeck: renderDeck,
     shareUrl: function (p) { return location.origin + location.pathname + '#p=' + encodePayload(sharePayload(p)); },

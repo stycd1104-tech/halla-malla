@@ -6,7 +6,7 @@
 <title>개인정보처리방침 | 할래말래</title>
 <meta name="description" content="할래말래의 개인정보처리방침입니다. 위치 정보는 브라우저에서만 거리 계산에 쓰고 서버에 저장·전송하지 않으며, 수집 항목, 쿠키·로컬 저장소, 제3자 서비스, 이용자의 권리를 안내합니다.">
 <link rel="canonical" href="https://halla-malla.vercel.app/privacy.html">
-<meta name="theme-color" content="#fff8ec">
+<meta name="theme-color" content="#165B33">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="할래말래">
@@ -20,13 +20,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-site="halla-malla.vercel.app">
+<body data-site="halla-malla.vercel.app" data-edition="christmas">
+
+<canvas id="snow" aria-hidden="true"></canvas>
 
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="brand" href="./"><span class="brand__mark" aria-hidden="true">?</span><span class="brand__text">할래말래</span></a>
+    <a class="brand" href="./"><span class="brand__mark" aria-hidden="true">?</span><span class="brand__text">할래말래 <small>Christmas</small></span></a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="./">놀거리 찾기</a>
+      <a href="./">크리스마스 찾기</a>
       <a href="guides.html">가이드</a>
       <a href="about.html">소개</a>
       <a href="contact.html">문의</a>
@@ -38,7 +40,7 @@
   <div class="page-head">
     <p class="crumbs"><a href="./">홈</a> › 개인정보처리방침</p>
     <h1>개인정보처리방침</h1>
-    <p>시행일: 2026년 12월 10일 · 최종 개정: 2026년 12월 11일</p>
+    <p>시행일: 2026년 12월 10일 · 최종 개정: 2026년 12월 18일</p>
   </div>
 
   <div class="prose">
@@ -46,7 +48,7 @@
 
     <div class="note-box" style="margin:18px 0">
       <p><b>가장 중요한 원칙 — 현재 위치는 서버에 저장되지 않습니다.</b></p>
-      <p>서비스는 이용자의 위치를 <b>브라우저 안에서 거리 계산에만</b> 사용합니다. 운영자가 운영하는 서버는 위치를 받아 저장하지 않습니다. 다만 장소 검색과 날씨 조회를 위해 좌표가 아래 4항의 외부 서비스로 전달될 수 있으며, 이는 서비스 동작에 필요한 범위에 한정됩니다.</p>
+      <p>서비스는 이용자의 위치를 <b>브라우저 안에서 거리 계산에만</b> 사용합니다. 운영자가 운영하는 서버는 위치를 받아 저장하지 않습니다. 다만 날씨 조회와 길찾기 앱 이동을 위해 좌표가 아래 4항의 외부 서비스로 전달될 수 있으며, 이는 서비스 동작에 필요한 범위에 한정됩니다. 크리스마스 에디션은 장소를 외부에서 검색하지 않고 브라우저에 내려받은 크리스마스 큐레이션 데이터만 사용합니다.</p>
     </div>
 
     <h2>1. 수집하는 개인정보 항목</h2>
@@ -62,14 +64,14 @@
     <h2>2. 위치 정보의 처리</h2>
     <ul>
       <li>위치 권한은 <b>이용자가 “내 위치로 찾기”를 누를 때</b> 브라우저에서 요청합니다. 권한을 거부해도 지역 프리셋으로 서비스를 이용할 수 있습니다.</li>
-      <li>좌표는 장소 검색을 위해 외부 API(4항)에 전달됩니다. 이때 전달되는 값은 위도·경도이며, 이용자의 이름이나 계정 정보는 포함되지 않습니다. 실시간 지도 결과가 적을 때는 위키백과 API에 같은 좌표와 검색 반경을 보내 주변 공개 문서를 확인하며, 지도 앱을 열 때는 이용자가 누른 링크의 좌표만 해당 앱으로 전달됩니다.</li>
+      <li>좌표는 날씨·대기질 조회를 위해 Open-Meteo(4항)에 전달됩니다. 이때 전달되는 값은 위도·경도이며, 이용자의 이름이나 계정 정보는 포함되지 않습니다. 크리스마스 에디션은 장소 검색을 위해 외부 지도·백과 API에 좌표를 보내지 않으며, 지도 앱을 열 때는 이용자가 누른 링크의 좌표만 해당 앱으로 전달됩니다.</li>
       <li>위치 권한은 브라우저 설정에서 언제든지 철회할 수 있습니다.</li>
     </ul>
 
     <h2>3. 쿠키 및 로컬 저장소</h2>
     <p>서비스는 자체 쿠키를 발급하지 않습니다. 다만 편의를 위해 다음 값을 브라우저 로컬 저장소에 저장하고, 서비스 개선을 위한 익명 이용 통계를 3-1항과 같이 수집합니다.</p>
     <ul>
-      <li>마지막으로 선택한 지역, 동행 필터, 반경 설정</li>
+      <li>마지막으로 선택한 지역, 동행·카테고리 필터, 반경 설정</li>
       <li>위치 권한을 허용한 경우 마지막 위치 좌표(다음 방문 시 같은 기준으로 시작하기 위해)</li>
       <li>익명 통계 스크립트를 쓸 수 있는 환경인지 기억하는 기술 값(개인정보가 아니며 1시간 뒤 자동으로 지워집니다)</li>
     </ul>
@@ -80,11 +82,11 @@
     <ul>
       <li>페이지뷰(방문한 페이지의 경로)</li>
       <li>버튼·동작 이벤트 이름: 지역 선택 방식(내 위치 / 지역 프리셋), 카드의 할래·말래, 동행·반경 필터 변경, 지도 앱으로 이동한 종류(카카오맵·네이버지도), 공유 방식(공유하기 / 링크 복사), 권역 탭 선택</li>
-      <li>이벤트에 딸리는 비식별 값: 지역 이름, 놀거리 카테고리, 공개된 장소 이름, 선택한 반경(500m·1km)</li>
+      <li>이벤트에 딸리는 비식별 값: 지역 이름, 크리스마스 카테고리, 공개된 장소 이름, 선택한 반경(500m·1km)</li>
     </ul>
     <p><b>수집하지 않는 값:</b> GPS 좌표와 장소의 위·경도, 정확도, 검색어, 이름·전화번호·이메일·주소 등 개인을 식별할 수 있는 정보. 주소창에 위·경도가 들어 있는 경우(?lat=·?lng=)에도 분석 도구로는 경로만 보내고 좌표는 전송하지 않습니다.</p>
     <p>사용하는 도구는 두 가지입니다. <b>Vercel Web Analytics</b>는 서비스를 배포·운영하는 Vercel의 기능으로, 쿠키 없이 페이지뷰와 이벤트를 집계합니다. <b>Google Analytics 4</b>는 운영자가 측정 ID를 설정한 경우에만 동작하며, IP 익명화와 광고 신호·맞춤 광고 비활성화 설정으로 운영합니다. 두 도구 모두 개인을 식별하거나 프로파일링하는 데 쓰지 않습니다.</p>
-    <p>통계 수집을 원하지 않으면 브라우저의 추적 방지 기능, 광고·추적 차단 확장 프로그램, 또는 브라우저의 쿠키·사이트 데이터 차단 설정으로 막을 수 있습니다. 이 경우에도 놀거리 추천 기능은 그대로 동작합니다.</p>
+    <p>통계 수집을 원하지 않으면 브라우저의 추적 방지 기능, 광고·추적 차단 확장 프로그램, 또는 브라우저의 쿠키·사이트 데이터 차단 설정으로 막을 수 있습니다. 이 경우에도 크리스마스 스팟 추천 기능은 그대로 동작합니다.</p>
 
     <h2>4. 제3자 서비스와 데이터 전달</h2>
     <p>서비스는 기능 제공을 위해 아래 외부 서비스를 호출합니다. 각 서비스는 자체 정책에 따라 접속 IP와 요청 정보를 처리할 수 있습니다.</p>
@@ -92,9 +94,6 @@
       <thead><tr><th>서비스</th><th>목적</th><th>전달되는 정보</th></tr></thead>
       <tbody>
         <tr><td>Open-Meteo</td><td>현재 날씨·강수 예보·대기질</td><td>좌표</td></tr>
-        <tr><td>OpenStreetMap Overpass API</td><td>주변 장소 검색</td><td>좌표, 검색 반경</td></tr>
-        <tr><td>위키백과 API(한국어)</td><td>주변 장소 보조 검색(실시간 지도 결과가 적을 때만)</td><td>좌표, 검색 반경</td></tr>
-        <tr><td>카카오 로컬 API (키 연결 시)</td><td>주변 장소 검색</td><td>좌표, 검색 반경, 검색어</td></tr>
         <tr><td>Google Fonts</td><td>웹 글꼴 제공</td><td>접속 IP, 브라우저 정보</td></tr>
         <tr><td>지도 앱(카카오맵·네이버지도)</td><td>길찾기 링크 이동</td><td>이용자가 링크를 누를 때 해당 서비스로 이동</td></tr>
         <tr><td>Vercel Web Analytics</td><td>익명 페이지뷰·이벤트 집계</td><td>방문 페이지 경로, 이벤트 이름, 브라우저·기기 정보(좌표·개인정보 없음)</td></tr>
@@ -109,7 +108,7 @@
 
     <h2>6. 개인정보의 이용 목적</h2>
     <ul>
-      <li>현재 위치 기준 거리 계산 및 놀거리 추천 (브라우저 내 처리)</li>
+      <li>현재 위치 기준 거리 계산 및 크리스마스 스팟 추천 (브라우저 내 처리)</li>
       <li>날씨·시간·동행 조건에 따른 추천 순서 조정</li>
       <li>문의 응대 및 서비스 개선</li>
     </ul>
@@ -148,19 +147,20 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-brand"><span class="brand__mark" aria-hidden="true">?</span> 할래말래</div>
+    <div class="footer-brand"><span class="brand__mark" aria-hidden="true">?</span> 할래말래 <small>Christmas</small></div>
     <div class="site-footer__links">
-      <a href="./">놀거리 찾기</a>
-      <a href="guides.html">놀거리 가이드</a>
+      <a href="./">크리스마스 찾기</a>
+      <a href="guides.html">크리스마스 가이드</a>
       <a href="about.html">서비스 소개</a>
       <a href="privacy.html">개인정보처리방침</a>
       <a href="terms.html">이용약관</a>
       <a href="contact.html">문의하기</a>
     </div>
-    <p>© 2026 할래말래. All rights reserved.</p>
+    <p>© 2026 할래말래 Christmas Edition. All rights reserved.</p>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="js/analytics.js" defer></script>
+<script src="js/snow.js"></script>
 </body>
 </html>

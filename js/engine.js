@@ -1,5 +1,5 @@
 /* ============================================================
-   할래말래 — 추천 엔진
+   할래말래 Christmas Edition — 추천 엔진
    거리 · 날씨 · 시간 · 동행 · 영업 상태를 점수로 합산합니다.
    ============================================================ */
 (function () {
@@ -50,14 +50,16 @@
     bits.push(period === 'morning' ? '아침' : period === 'day' ? '낮' : period === 'evening' ? '저녁' : '밤');
 
     var headline;
-    if (rainNow || snowNow) headline = '지금 ' + (snowNow ? '눈' : '비') + ' 와요 · 실내 위주로 골랐어요';
-    else if (rainForecast || snowForecast) headline = '곧 ' + ((snowForecast && !rainForecast) ? '눈' : '비') + ' 소식 · 실내 위주로 골랐어요';
-    else if (pmBad) headline = '미세먼지가 나빠요 · 실내 위주로 골랐어요';
-    else if (cold) headline = '지금 ' + temp + '°C · 따뜻한 실내가 좋아요';
+    if (snowNow) headline = '지금 눈 와요 · 실내 크리스마스 카페·트리가 좋아요';
+    else if (rainNow) headline = '지금 비 와요 · 실내 장식 카페·트리 위주로 골랐어요';
+    else if (snowForecast) headline = '곧 눈 소식 · 실내 크리스마스 카페·트리 위주로 골랐어요';
+    else if (rainForecast) headline = '곧 비 소식 · 실내 장식 카페·트리 위주로 골랐어요';
+    else if (pmBad) headline = '미세먼지가 나빠요 · 실내 크리스마스 스팟 위주로 골랐어요';
+    else if (cold) headline = '지금 ' + temp + '°C · 따뜻한 실내 크리스마스 카페·트리가 좋아요';
     else if (hot) headline = '지금 ' + temp + '°C · 시원한 실내가 좋아요';
-    else if (clearDay) headline = '맑은 ' + (period === 'morning' ? '아침' : '낮') + ' · 야외도 좋아요';
-    else if (isNight) headline = '밤 ' + hour + '시 · 지금 열린 곳 위주예요';
-    else headline = '지금 나가기 좋은 곳을 골랐어요';
+    else if (clearDay) headline = '맑은 ' + (period === 'morning' ? '아침' : '낮') + ' · 야외 크리스마스 스팟도 좋아요';
+    else if (isNight) headline = '밤 ' + hour + '시 · 지금 켜진 크리스마스 조명 위주로 골랐어요';
+    else headline = '지금 나가기 좋은 크리스마스 스팟을 골랐어요';
 
     return {
       hour: hour, isNight: isNight, period: period,
@@ -86,6 +88,9 @@
     var reasons = [];
     var d = place.dist != null ? place.dist : 0;
     var walk = P.walkMinutes(d);
+    var price = place.price != null ? place.price : cat.price;
+    var isIndoor = place.indoor != null ? place.indoor : cat.indoor;
+    var isOutdoor = !isIndoor;
 
     /* 거리 */
     s += 30 * Math.max(0, 1 - d / (ctx.radius * 1.15));
@@ -99,37 +104,38 @@
     var g = groupScore(cat, ctx.group);
     s += (g - 0.5) * 60;
     if (ctx.group === 'solo' && cat.solo >= 0.75) reasons.push('혼자 가도 어색하지 않아요');
-    if (ctx.group === 'date' && cat.date >= 0.85) reasons.push('둘이 하기 좋은 액티비티예요');
+    if (ctx.group === 'date' && cat.date >= 0.85) reasons.push('둘이 걷기 좋은 크리스마스 코스예요');
     if (ctx.group === 'group' && cat.group >= 0.9) reasons.push('여럿이 몰려가기 좋아요');
 
     /* 날씨 — 지금 내리는 비와 곧 올 비를 다른 문구로 */
     if (ctx.rainNow) {
-      if (place.indoor) { s += 48; reasons.push('비가 와도 젖을 일 없는 실내예요'); }
+      if (isIndoor) { s += 48; reasons.push('비가 와도 젖을 일 없는 실내예요'); }
       else s -= 62;
     } else if (ctx.rainForecast) {
-      if (place.indoor) { s += 40; reasons.push('비 예보가 있어 실내로 골랐어요'); }
+      if (isIndoor) { s += 40; reasons.push('비 예보가 있어 실내로 골랐어요'); }
       else s -= 52;
     } else if (ctx.snowNow) {
-      if (place.indoor) { s += 44; reasons.push('눈이 와도 발이 편한 실내예요'); }
-      else s -= 58;
+      if (isIndoor) { s += 44; reasons.push('눈이 와도 발이 편한 실내예요'); }
+      else s -= 40;
     } else if (ctx.snowForecast) {
-      if (place.indoor) { s += 38; reasons.push('눈 예보가 있어 실내로 골랐어요'); }
-      else s -= 50;
+      if (isIndoor) { s += 38; reasons.push('눈 예보가 있어 실내로 골랐어요'); }
+      else s -= 34;
     }
 
     if (ctx.cold) {
-      if (place.indoor) { s += ctx.veryCold ? 34 : 24; }
+      if (isIndoor) { s += ctx.veryCold ? 34 : 24; }
+      else if (place.cat === 'xmas_rink') { s -= ctx.veryCold ? 20 : 10; }
       else s -= ctx.veryCold ? 45 : 30;
     }
     if (ctx.hot) {
-      if (place.indoor) s += 20; else s -= 8;
+      if (isIndoor) s += 20; else s -= 8;
     }
     if (ctx.pmBad) {
-      if (place.indoor) { s += 20; reasons.push('미세먼지 걱정 없는 실내예요'); }
+      if (isIndoor) { s += 20; reasons.push('미세먼지 걱정 없는 실내예요'); }
       else s -= 24;
     }
     if (ctx.clearDay) {
-      if (!place.indoor) { s += 26; reasons.push('날이 맑아서 야외가 잘 맞아요'); }
+      if (isOutdoor) { s += 26; reasons.push('날이 맑아서 야외 크리스마스 스팟이 잘 맞아요'); }
       else s -= 4;
     }
 
@@ -141,22 +147,30 @@
     else if (open.tone === 'always') { s += 8; }
 
     if (ctx.isNight) {
-      if (place.indoor) s += 12; else s -= 12;
-      if (place.cat === 'karaoke' || place.cat === 'pcbang' || place.cat === 'spa' || place.cat === 'comic' || place.cat === 'arcade') {
-        s += 10;
-        if (open.open) reasons.push('지금 ' + ctx.hour + '시에도 열려 있어요');
+      if (isIndoor) { s += 12; }
+      else { s -= 6; }
+      if (place.cat === 'xmas_light') {
+        s += 26;
+        if (open.open !== false) reasons.push('밤에 점등되는 빛축제·미디어파사드예요');
+      } else if (place.cat === 'xmas_tree' || place.cat === 'xmas_market') {
+        s += 16;
+        if (open.open !== false) reasons.push('밤 조명이 켜지면 더 예뻐지는 곳이에요');
       }
-      if (ctx.clear && place.cat === 'observatory') { s += 18; reasons.push('야경 보기 좋은 밤이에요'); }
+    } else if (ctx.period === 'day' && place.cat === 'xmas_cafe') {
+      s += 8;
     }
     if (ctx.period === 'morning') {
-      if (place.cat === 'park' || place.cat === 'exhibition' || place.cat === 'comic' || place.cat === 'craft') s += 8;
-      if (place.cat === 'karaoke' || place.cat === 'darts') s -= 6;
+      if (place.cat === 'xmas_cafe') s += 8;
     }
-    if (ctx.period === 'late' && !place.indoor) s -= 10;
+    if (ctx.period === 'late') {
+      if (place.cat === 'xmas_cafe') s -= 4;
+      else s -= 10;
+    }
 
     /* 비용 */
-    if (cat.price === 0) { reasons.push('돈 안 들고 바로 나설 수 있어요'); }
-    else if (cat.price <= 10000) { reasons.push('1인 약 ' + Math.round(cat.price / 1000) + '천 원이면 돼요'); }
+    if (price === 0) { reasons.push('무료로 즐길 수 있어요'); }
+    else if (price <= 10000) { reasons.push('1인 약 ' + Math.round(price / 1000) + '천 원이면 돼요'); }
+    else if (price >= 50000) { reasons.push('1인 약 ' + Math.round(price / 10000) + '만 원대예요'); }
 
     /* 취향 흔들기(같은 조건에서도 순서가 고정되지 않게) */
     s += (Math.abs(hash(place.id)) % 11) - 5;
