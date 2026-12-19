@@ -80,6 +80,75 @@
     if (t) t.classList.remove('is-on');
   }
 
+  /* ---------------- 히스토리 (뒤로가기 → 홈 복귀) -------------
+     화면마다 히스토리 엔트리를 하나씩 쌓아, 뒤로가기로 페이지가 꺼지지 않고
+     상세 → 카드 → 홈 순서로 돌아오게 합니다.
+     history.state.hm 으로 우리가 쌓은 엔트리인지 구분합니다. */
+  var HM = 1;
+  function curHist() {
+    var s = history.state;
+    return (s && s.hm === HM) ? s : null;
+  }
+  function histState(view, modal, depth) {
+    return { hm: HM, view: view, modal: modal || null, d: depth || 0 };
+  }
+  function histReplace(view, modal, depth, url) {
+    try {
+      if (url != null) history.replaceState(histState(view, modal, depth), '', url);
+      else history.replaceState(histState(view, modal, depth), '');
+    } catch (e) { /* 히스토리 API를 쓸 수 없으면 화면 전환만 */ }
+  }
+  function histPush(view, modal) {
+    var cur = curHist();
+    var depth = cur ? (cur.d || 0) + 1 : 1;
+    try { history.pushState(histState(view, modal, depth), ''); } catch (e) { /* ignore */ }
+  }
+
+  /* 카드(덱) 화면으로 들어가기 — 이미 카드 화면이면 중복 엔트리를 쌓지 않습니다 */
+  function enterDeck() {
+    var cur = curHist();
+    show('deck');
+    if (!cur || cur.view !== 'deck' || cur.modal) histPush('deck');
+  }
+
+  /* 홈(지역 선택)으로 돌아가기 — 쌓인 엔트리만큼 되돌아가 홈 엔트리로 */
+  function goHome() {
+    var cur = curHist();
+    if (cur && cur.d > 0) history.go(-cur.d);
+    else { show('loc'); histReplace('loc', null, 0); }
+  }
+
+  /* 상세에서 카드로 돌아가기 */
+  function leaveDetail() {
+    var cur = curHist();
+    if (cur && cur.view === 'detail' && cur.d > 0) history.back();
+    else { show('deck'); histReplace('deck', null, 1); }
+  }
+
+  /* 말래 목록 시트 닫기 (히스토리에 쌓인 모달 엔트리도 함께 되돌림) */
+  function closePassedSheet() {
+    var sheet = $('#passedSheet');
+    if (sheet) sheet.hidden = true;
+    var cur = curHist();
+    if (cur && cur.modal === 'passed' && cur.d > 0) history.back();
+  }
+
+  function onPop(e) {
+    var s = (e && e.state) || history.state;
+    if (!s || s.hm !== HM) {
+      var sheet0 = $('#passedSheet');
+      if (sheet0) sheet0.hidden = true;
+      show('loc');
+      return;
+    }
+    var sheet = $('#passedSheet');
+    if (sheet) sheet.hidden = s.modal !== 'passed';
+    if (s.view === 'deck') show('deck');
+    else if (s.view === 'detail') show('detail');
+    else if (s.view === 'shared' && state.shared) show('shared');
+    else show('loc');
+  }
+
   /* ---------------- 지역 선택 ---------------- */
   var presetGroup = null;
 
@@ -266,7 +335,7 @@
   }
 
   function startLoad() {
-    show('deck');
+    enterDeck();
     state.busy = true;
     state.loadToken = (state.loadToken || 0) + 1;
     var token = state.loadToken;
@@ -786,14 +855,15 @@
     bindNav($('#detailBody'));
     $('#backToDeck').addEventListener('click', function () {
       state.index++;
-      show('deck');
       renderDeck();
+      leaveDetail();
     });
     $('#restartBtn').addEventListener('click', function () {
-      show('loc');
+      goHome();
     });
 
     show('detail');
+    histPush('detail');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -850,6 +920,7 @@
       }).join('');
     }
     sheet.hidden = false;
+    histPush('deck', 'passed');
     body.onclick = function (e) {
       var b = e.target.closest('[data-restore]');
       if (!b) return;
@@ -857,17 +928,18 @@
       var item = state.passed.splice(idx, 1)[0];
       if (item) {
         state.items.splice(state.index, 0, item);
-        sheet.hidden = true;
         renderShell();
         renderDeck();
         toast('다시 볼 카드로 올렸어요');
+        closePassedSheet();
       }
     };
-    $('#passedClose') && $('#passedClose').addEventListener('click', function () { sheet.hidden = true; });
+    var closeBtn = $('#passedClose');
+    if (closeBtn) closeBtn.onclick = function () { closePassedSheet(); };
   }
 
   /* ---------------- 공유받은 카드 ---------------- */
-  function checkShared() {
+  function checkShared(isInit) {
     var m = location.hash.match(/^#p=(.+)$/);
     if (!m) return false;
     var data = decodePayload(m[1]);
@@ -901,12 +973,22 @@
       '<button type="button" class="btn btn--primary full" id="sharedStart">내 주변에서 찾아보기</button>';
 
     $('#sharedStart').addEventListener('click', function () {
-      history.replaceState(null, '', location.pathname + location.search);
       state.shared = null;
-      show('loc');
+      var cur = curHist();
+      if (cur && cur.view === 'shared' && cur.d > 0) {
+        history.back();
+      } else {
+        histReplace('loc', null, 0, location.pathname + location.search);
+        show('loc');
+      }
     });
     bindNav(box);
     show('shared');
+    if (isInit) histReplace('shared', null, 0);
+    else {
+      var hc = curHist();
+      histReplace('shared', null, hc ? (hc.d || 0) + 1 : 0);
+    }
     return true;
   }
 
@@ -947,9 +1029,9 @@
     $('#goBtn') && $('#goBtn').addEventListener('click', choose);
     $('#passedBtn') && $('#passedBtn').addEventListener('click', openPassed);
     $('#geoBtn') && $('#geoBtn').addEventListener('click', askGeo);
-    $('#changeLoc') && $('#changeLoc').addEventListener('click', function () { show('loc'); });
+    $('#changeLoc') && $('#changeLoc').addEventListener('click', function () { goHome(); });
     $('#emptyAgain') && $('#emptyAgain').addEventListener('click', function () {
-      if (state.passed.length) openPassed(); else show('loc');
+      if (state.passed.length) openPassed(); else goHome();
     });
     $('#emptyReset') && $('#emptyReset').addEventListener('click', function () {
       state.index = 0;
@@ -957,7 +1039,7 @@
       renderDeck();
     });
     $('#locBack') && $('#locBack').addEventListener('click', function () {
-      if (state.ctx) show('deck');
+      if (state.ctx) enterDeck();
     });
 
     document.addEventListener('keydown', function (e) {
@@ -966,7 +1048,8 @@
       if (e.key === 'ArrowRight') { e.preventDefault(); choose(); }
     });
 
-    window.addEventListener('hashchange', checkShared);
+    window.addEventListener('hashchange', function () { checkShared(false); });
+    window.addEventListener('popstate', onPop);
   }
 
   /* ---------------- 시작 ---------------- */
@@ -975,7 +1058,10 @@
     bindPresets();
     bind();
 
-    if (checkShared()) return;
+    /* 이 페이지의 기준 엔트리(홈)를 표시해 둡니다 */
+    if (!curHist()) histReplace('loc', null, 0);
+
+    if (checkShared(true)) return;
 
     var saved = loadState();
     var params = new URLSearchParams(location.search);

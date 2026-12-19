@@ -1160,7 +1160,10 @@ h1 em {
 }
 .site-header,
 main,
-.site-footer { position: relative; z-index: 2; }
+.site-footer { position: relative; }
+/* main에 z-index를 주면 말래 목록 시트(position: fixed; z-index: 60)가
+   main의 쌓임 맥락에 갇혀 푸터 뒤로 숨습니다. 푸터에만 z-index를 둡니다. */
+.site-footer { z-index: 2; }
 
 .brand__text small {
   font-family: var(--font-body);
