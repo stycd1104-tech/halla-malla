@@ -447,19 +447,31 @@
     });
   }
 
+  /* 대표 사진 — 로드 실패 시 onerror로 is-broken을 붙여 카테고리 이모지로 대체 */
+  function photoTag(src, alt, cls) {
+    return '<img class="' + cls + '" src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"' +
+      ' onerror="this.parentNode.classList.add(\'is-broken\')">';
+  }
+
   function cardHTML(item, i) {
     var p = item.place;
     var cat = D.CATS[p.cat];
     var open = p.open || P.openState(p, new Date());
     var tone = open.tone;
     var price = p.price != null ? p.price : cat.price;
-    return '<article class="card' + (i === 0 ? ' card--top' : ' card--behind') + '" data-i="' + i + '" data-id="' + p.id + '"' +
-      ' aria-hidden="' + (i === 0 ? 'false' : 'true') + '">' +
-      '<div class="card__bar">' +
+    var bar = '<div class="card__bar">' +
       '<span class="card__cat">' + cat.emoji + ' ' + cat.label + '</span>' +
       '<span class="card__open card__open--' + tone + '">' + open.label + '</span>' +
-      '</div>' +
-      '<div class="card__emoji" aria-hidden="true">' + cat.emoji + '</div>' +
+      '</div>';
+    var head = p.photo
+      ? '<div class="card__media">' + photoTag(p.photo, p.name + ' 대표 사진', 'card__photo') +
+        '<span class="card__media-fallback" aria-hidden="true">' + cat.emoji + '</span>' +
+        bar.replace('class="card__bar"', 'class="card__bar card__bar--photo"') +
+        '</div>'
+      : bar + '<div class="card__emoji" aria-hidden="true">' + cat.emoji + '</div>';
+    return '<article class="card' + (i === 0 ? ' card--top' : ' card--behind') + (p.photo ? ' card--photo' : '') + '" data-i="' + i + '" data-id="' + p.id + '"' +
+      ' aria-hidden="' + (i === 0 ? 'false' : 'true') + '">' +
+      head +
       '<h2 class="card__name">' + esc(p.name) + '</h2>' +
       '<p class="card__meta"><span>🚶 도보 ' + item.walk + '분</span><span>·</span><span>' +
       (price === 0 ? '무료' : '1인 ' + won(price)) + '</span><span>·</span><span>' +
@@ -710,7 +722,7 @@
     return {
       n: p.name, c: p.cat, lat: p.lat, lng: p.lng, a: p.addr || '',
       w: P.walkMinutes(p.dist || 0), p: (p.price != null ? p.price : cat.price), t: cat.label,
-      x: p.point || ''
+      x: p.point || '', ph: p.photo || ''
     };
   }
   function encodePayload(o) {
@@ -736,7 +748,11 @@
     var box = $('#detailBody');
     if (!box) return;
     box.innerHTML =
-      '<div class="detail__head">' +
+      (p.photo
+        ? '<div class="detail__photo">' + photoTag(p.photo, p.name + ' 대표 사진', 'detail__photo-img') +
+          '<span class="detail__photo-fallback" aria-hidden="true">' + cat.emoji + '</span></div>'
+        : '') +
+      '<div class="detail__head' + (p.photo ? ' detail__head--photo' : '') + '">' +
       '<div class="detail__emoji" aria-hidden="true">' + cat.emoji + '</div>' +
       '<div><p class="detail__cat">' + cat.label + ' · ' + esc(p.addr || '') + '</p>' +
       '<h2 class="detail__name">' + esc(p.name) + '</h2>' +
@@ -861,10 +877,17 @@
     var box = $('#sharedBody');
     box.innerHTML =
       '<p class="shared__from">친구가 <b>“여기 갈래?”</b> 하고 보낸 곳이에요</p>' +
-      '<div class="card card--shared"><div class="card__bar">' +
-      '<span class="card__cat">' + cat.emoji + ' ' + cat.label + '</span>' +
-      '<span class="card__open card__open--unknown">공유 카드</span></div>' +
-      '<div class="card__emoji">' + cat.emoji + '</div>' +
+      '<div class="card card--shared' + (data.ph ? ' card--photo' : '') + '">' +
+      (data.ph
+        ? '<div class="card__media">' + photoTag(data.ph, data.n + ' 대표 사진', 'card__photo') +
+          '<span class="card__media-fallback" aria-hidden="true">' + cat.emoji + '</span>' +
+          '<div class="card__bar card__bar--photo">' +
+          '<span class="card__cat">' + cat.emoji + ' ' + cat.label + '</span>' +
+          '<span class="card__open card__open--unknown">공유 카드</span></div></div>'
+        : '<div class="card__bar">' +
+          '<span class="card__cat">' + cat.emoji + ' ' + cat.label + '</span>' +
+          '<span class="card__open card__open--unknown">공유 카드</span></div>' +
+          '<div class="card__emoji">' + cat.emoji + '</div>') +
       '<h2 class="card__name">' + esc(data.n) + '</h2>' +
       '<p class="card__meta"><span>🚶 도보 ' + (data.w || 1) + '분</span><span>·</span><span>' +
       (cat.price ? '1인 ' + won(cat.price) : '무료') + '</span></p>' +

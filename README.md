@@ -5,7 +5,7 @@
 
 - 빌드 과정 없음 · 서버·DB 없음 → 폴더를 그대로 Vercel / Cloudflare Pages / GitHub Pages에 올리면 동작
 - **크리스마스 큐레이션 DB 전용** — 일반 POI(Overpass·위키백과·카카오 로컬) 검색을 섞지 않아 장식 없는 일반 카페·장소가 나오지 않음
-- 전국 5개 권역 그룹 · 38개 권역 · 187곳 (장식 카페 84 · 트리·포토존 47 · 빛축제 34 · 마켓·팝업 20 · 스케이트·빌리지 2)
+- 전국 5개 권역 그룹 · 38개 권역 · 184곳 (장식 카페 81 · 트리·포토존 47 · 빛축제 34 · 마켓·팝업 20 · 스케이트·빌리지 2)
 - 날씨·대기질은 Open-Meteo(키 불필요), 눈 내리는 Canvas 효과(prefers-reduced-motion 대응)
 - **광고 없음** — 광고 슬롯·AdSense 스크립트 없이 동작하는 무광고 배포판 (콘텐츠 페이지: 가이드·소개·약관·개인정보·문의)
 
@@ -25,13 +25,14 @@ halle-malle/
 ├── robots.txt / sitemap.xml
 ├── assets/
 │   ├── favicon.svg
-│   └── og-image.png    SNS 공유 기본 이미지 (1200×630)
+│   ├── og-image.png    SNS 공유 기본 이미지 (1200×630)
+│   └── photos/         장소별 대표 사진 182장 ({권역}-{순번}.jpg · 가로 800px JPEG · 없으면 카테고리 이모지 폴백)
 ├── css/style.css       전체 스타일 (모바일 퍼스트, 360px 대응)
 └── js/
     ├── config.js       사이트 주소·카카오 키·API 엔드포인트·GA4 측정 ID·통계 설정
     ├── analytics.js    익명 이용 통계 (Vercel Web Analytics + GA4, 좌표 미전송)
     ├── snow.js         Canvas 눈 내리는 효과 (pointer-events: none, reduced-motion 대응)
-    ├── data.js         크리스마스 카테고리 5종 + 전국 38개 권역 + 크리스마스 특별 장소 187곳(실측 좌표·크리스마스 포인트)
+    ├── data.js         크리스마스 카테고리 5종 + 전국 38개 권역 + 크리스마스 특별 장소 184곳(실측 좌표·크리스마스 포인트, 대표 사진 assets/photos)
     ├── places.js       Haversine 거리, 영업시간 판정, 크리스마스 큐레이션 DB 로드·반경 확장
     ├── weather.js      Open-Meteo 날씨·대기질, WMO 코드 해석
     ├── engine.js       추천 점수(거리·날씨·시간·동행·영업)와 정렬
