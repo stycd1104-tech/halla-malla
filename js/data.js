@@ -130,8 +130,9 @@
 ];
 
   /* -------------------- 지역 프리셋 --------------------
-     places: [이름, 카테고리, 위도, 경도, 영업시간, 1인비용(원), 크리스마스 포인트, 실내여부(선택)]
+     places: [이름, 카테고리, 위도, 경도, 영업시간, 1인비용(원), 크리스마스 포인트, 실내여부(선택), 주소(선택)]
      · 영업시간·가격이 null 이면 카테고리 기본값·'확인 필요'로 표시합니다.
+     · 주소를 생략하면 권역의 기본 주소를 표시합니다.
      · 모든 장소는 크리스마스 특별 장식/생성 장소만 담았습니다.
   --------------------------------------------------- */
   var REGIONS = [
@@ -444,6 +445,16 @@
         20000,
         "티파니 블루 선물상자로 쌓은 트리와 홀리데이 카페. 라운지 예약 / 테이크아웃 가능. 1/3까지.",
         true
+      ],
+      [
+        "TOP TOY 크리스마스 팝업 (롯데월드몰)",
+        "xmas_market",
+        37.51368,
+        127.10421,
+        "10:30-22:00",
+        0,
+        "12/18 개장한 국내 첫 공식 TOP TOY 크리스마스 팝업. 노미·메이메이 등 170여 종 전시. 1/3까지.",
+        true
       ]
     ]
   },
@@ -583,6 +594,16 @@
         "09:00-21:00",
         9000,
         "소금빵이 오너먼트처럼 매달린 빵집 트리가 있는 베이커리 카페.",
+        true
+      ],
+      [
+        "디즈니 스타라이트 빌리지 (성수 에스팩토리)",
+        "xmas_market",
+        37.54241,
+        127.0591,
+        "11:00-19:00",
+        0,
+        "에스팩토리 D동 1층을 뉴욕 크리스마스 거리로 꾸민 디즈니 팝업. 17:30 트리 점등. 1/31까지.",
         true
       ]
     ]
@@ -1593,18 +1614,18 @@
     "name": "원주·횡성",
     "sub": "원주 혁신도시 · 횡성",
     "group": "chunggang",
-    "lat": 37.342,
-    "lng": 127.922,
+    "lat": 37.417,
+    "lng": 127.926,
     "addr": "강원 원주시·횡성군",
     "places": [
       [
         "횡성 트윙클 크리스마스가든",
         "xmas_light",
-        37.48923,
-        127.97583,
+        37.49002,
+        127.97611,
         "17:00-21:00",
         0,
-        "화이트 LED 스노우포레스트와 대형 눈사람 포토존, 크리스마스 마켓·재즈 공연. 12/18~27."
+        "12/18 첫 회 개막. 화이트 트리 숲과 8m 눈사람·크리스마스 마켓·재즈 공연. 12/27까지."
       ],
       [
         "원주 혁신도시 미리내야행",
@@ -2072,6 +2093,17 @@
         10000,
         "정원 딸린 단독주택 카페, 크리스마스트리와 아기자기한 장식이 포인트예요.",
         true
+      ],
+      [
+        "온천천 빛축제 (바다를 꿈꾸는 온천천)",
+        "xmas_light",
+        35.19159,
+        129.10243,
+        "17:00-23:00",
+        0,
+        "12/18 점등한 1.1km 온천천 겨울 빛축제. 12/31까지 인공눈·버스킹, 조명은 2/10까지.",
+        false,
+        "부산 동래구 온천천로 451"
       ]
     ]
   },
@@ -2343,6 +2375,7 @@
     "jamsil-2": "assets/photos/jamsil-2.jpg",
     "jamsil-3": "assets/photos/jamsil-3.jpg",
     "jamsil-4": "assets/photos/jamsil-4.jpg",
+    "jamsil-5": "assets/photos/jamsil-5.jpg",
     "gangnam-0": "assets/photos/gangnam-0.jpg",
     "gangnam-1": "assets/photos/gangnam-1.jpg",
     "gangnam-2": "assets/photos/gangnam-2.jpg",
@@ -2354,6 +2387,7 @@
     "seongsu-3": "assets/photos/seongsu-3.jpg",
     "seongsu-4": "assets/photos/seongsu-4.jpg",
     "seongsu-5": "assets/photos/seongsu-5.jpg",
+    "seongsu-6": "assets/photos/seongsu-6.jpg",
     "hongdae-0": "assets/photos/hongdae-0.jpg",
     "hongdae-1": "assets/photos/hongdae-1.jpg",
     "hongdae-2": "assets/photos/hongdae-2.jpg",
@@ -2477,6 +2511,7 @@
     "seomyeon-3": "assets/photos/seomyeon-3.jpg",
     "seomyeon-4": "assets/photos/seomyeon-4.jpg",
     "seomyeon-5": "assets/photos/seomyeon-5.jpg",
+    "seomyeon-6": "assets/photos/seomyeon-6.jpg",
     "haeundae-0": "assets/photos/haeundae-0.jpg",
     "haeundae-1": "assets/photos/haeundae-1.jpg",
     "haeundae-2": "assets/photos/haeundae-2.jpg",
@@ -2514,7 +2549,7 @@
         hours: p[4] || null,
         price: p[5] != null ? p[5] : cat.price,
         point: p[6] || '',
-        addr: region.addr,
+        addr: p[8] || region.addr,
         photo: PHOTOS[region.id + '-' + i] || null,
         source: 'preset',
         region: region.id
