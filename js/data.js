@@ -388,6 +388,17 @@
         0,
         "6m 높이 고양이 조형물이 1층 워터폴 가든 위에 떠 있어요. H빌리지 입장 전 포토존.",
         true
+      ],
+      [
+        "여의도 한강공원 봄ON한강 — K-크리스마스트리",
+        "xmas_tree",
+        37.52787,
+        126.93339,
+        "13:00-20:00",
+        0,
+        "한강페스티벌_겨울. 당초문·연화문 단청으로 꾸민 대형 포토돔에 꽃신·복주머니를 단 K-크리스마스트리가 있어요. 휴식돔은 K-디저트 장터. 12/19~27, 무료.",
+        false,
+        "서울 영등포구 여의도동 84-4"
       ]
     ]
   },
@@ -605,6 +616,17 @@
         0,
         "에스팩토리 D동 1층을 뉴욕 크리스마스 거리로 꾸민 디즈니 팝업. 17:30 트리 점등. 1/31까지.",
         true
+      ],
+      [
+        "한강플플 크리스마스 캔디케인 (뚝섬 자벌레)",
+        "xmas_market",
+        37.52994,
+        127.0653,
+        "10:00-19:00 (금·토 22:00, 일 20:00, 월 휴관)",
+        0,
+        "뚝섬한강공원 한강플플 1·3층을 캔디케인과 트리 포토존으로 꾸민 무료 크리스마스 팝업. 만들기 체험·캐럴 공연, 12/24~27 13:00~21:00 로맨틱한강 크리스마스 마켓 연계. 12/27까지.",
+        true,
+        "서울 광진구 강변북로 2202"
       ]
     ]
   },
@@ -2370,6 +2392,7 @@
     "yeouido-0": "assets/photos/yeouido-0.jpg",
     "yeouido-1": "assets/photos/yeouido-1.jpg",
     "yeouido-2": "assets/photos/yeouido-2.jpg",
+    "yeouido-3": "assets/photos/yeouido-3.jpg",
     "jamsil-0": "assets/photos/jamsil-0.jpg",
     "jamsil-1": "assets/photos/jamsil-1.jpg",
     "jamsil-2": "assets/photos/jamsil-2.jpg",
@@ -2388,6 +2411,7 @@
     "seongsu-4": "assets/photos/seongsu-4.jpg",
     "seongsu-5": "assets/photos/seongsu-5.jpg",
     "seongsu-6": "assets/photos/seongsu-6.jpg",
+    "seongsu-7": "assets/photos/seongsu-7.jpg",
     "hongdae-0": "assets/photos/hongdae-0.jpg",
     "hongdae-1": "assets/photos/hongdae-1.jpg",
     "hongdae-2": "assets/photos/hongdae-2.jpg",
