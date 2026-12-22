@@ -627,6 +627,17 @@
         "뚝섬한강공원 한강플플 1·3층을 캔디케인과 트리 포토존으로 꾸민 무료 크리스마스 팝업. 만들기 체험·캐럴 공연, 12/24~27 13:00~21:00 로맨틱한강 크리스마스 마켓 연계. 12/27까지.",
         true,
         "서울 광진구 강변북로 2202"
+      ],
+      [
+        "서울 글로우 소사이어티 크리스마스 마켓",
+        "xmas_market",
+        37.54241,
+        127.0591,
+        "10:00-21:00",
+        0,
+        "에스팩토리 D동에서 이틀간 열리는 뷰티·라이프스타일 크리스마스 마켓. 스탬프 투어·공연, 24일 18:00 점등식. 12/23~24.",
+        true,
+        "서울 성동구 연무장15길 11"
       ]
     ]
   },
@@ -738,6 +749,28 @@
         9000,
         "곰돌이 소품과 파리 골목 같은 외관, 크리스마스 시즌 홀리데이 장식이 더해져요.",
         true
+      ],
+      [
+        "산리오캐릭터즈 물음표 상점 : Christmas Gift Shop",
+        "xmas_market",
+        37.52882,
+        126.96453,
+        "10:30-20:30 (금·토 21:00)",
+        0,
+        "아이파크몰 용산점 리빙파크 6층에서 열리는 산리오 크리스마스 기프트샵 팝업. 평일 현장예약, 주말 사전·현장예약. 12/27까지.",
+        true,
+        "서울 용산구 한강대로23길 55"
+      ],
+      [
+        "참깨라면 해피 크리스마스 마켓",
+        "xmas_market",
+        37.52968,
+        126.96478,
+        "10:00-20:00",
+        0,
+        "오뚜기×코레일유통물류가 KTX 용산역 맞이방 중앙에 꾸민 참깨라면 크리스마스 마켓. 편지쓰기·포토부스·뽑기 체험. 12/25까지.",
+        true,
+        "서울 용산구 한강대로23길 55"
       ]
     ]
   },
@@ -1042,16 +1075,6 @@
         "10:00-21:00",
         0,
         "옛 곡물창고의 높은 층고에 푸른 빛과 금빛 조명으로 꾸민 대형 트리 포토존.",
-        true
-      ],
-      [
-        "오슬로우 빈티지 크리스마스 마켓",
-        "xmas_market",
-        37.47608,
-        126.61465,
-        "11:00-19:00 (금·토·일)",
-        10000,
-        "상상플랫폼에서 열리는 빈티지 의류·앤틱·수공예 크리스마스 마켓. 12/20 종료 예정.",
         true
       ],
       [
@@ -1992,9 +2015,9 @@
         "xmas_light",
         35.82764,
         128.61772,
-        "18:00-22:00",
+        "17:00-22:00",
         0,
-        "수성못 일대를 빛 조형물과 미디어아트로 꾸미는 겨울 빛 축제. 12/24~1/3."
+        "수성못 일대 한지 빛조형물과 미디어아트, 드론 400대 쇼(12/24 19:45, 12/25 19:00)·스노우쇼(12/24~26), 무료. 12/24~1/3."
       ],
       [
         "프랭크프랭크 동성로점",
@@ -2126,6 +2149,17 @@
         "12/18 점등한 1.1km 온천천 겨울 빛축제. 12/31까지 인공눈·버스킹, 조명은 2/10까지.",
         false,
         "부산 동래구 온천천로 451"
+      ],
+      [
+        "삼정타워 스위트마켓 (크리스마스 디저트 마켓)",
+        "xmas_market",
+        35.15301,
+        129.05961,
+        "11:00-22:00 (금·토 22:30)",
+        0,
+        "서면 삼정타워 5층에 디저트 브랜드 7곳(케이크·과일모찌·젤라토·쿠키)이 모인 크리스마스 디저트 마켓. 12/25까지.",
+        true,
+        "부산 부산진구 중앙대로 672"
       ]
     ]
   },
@@ -2412,6 +2446,7 @@
     "seongsu-5": "assets/photos/seongsu-5.jpg",
     "seongsu-6": "assets/photos/seongsu-6.jpg",
     "seongsu-7": "assets/photos/seongsu-7.jpg",
+    "seongsu-8": "assets/photos/seongsu-8.jpg",
     "hongdae-0": "assets/photos/hongdae-0.jpg",
     "hongdae-1": "assets/photos/hongdae-1.jpg",
     "hongdae-2": "assets/photos/hongdae-2.jpg",
@@ -2421,6 +2456,8 @@
     "yongsan-1": "assets/photos/yongsan-1.jpg",
     "yongsan-2": "assets/photos/yongsan-2.jpg",
     "yongsan-3": "assets/photos/yongsan-3.jpg",
+    "yongsan-4": "assets/photos/yongsan-4.jpg",
+    "yongsan-5": "assets/photos/yongsan-5.jpg",
     "beomgye-0": "assets/photos/beomgye-0.jpg",
     "beomgye-1": "assets/photos/beomgye-1.jpg",
     "beomgye-2": "assets/photos/beomgye-2.jpg",
@@ -2449,7 +2486,6 @@
     "openport-2": "assets/photos/openport-2.jpg",
     "openport-3": "assets/photos/openport-3.jpg",
     "openport-4": "assets/photos/openport-4.jpg",
-    "openport-5": "assets/photos/openport-5.jpg",
     "pangyo-0": "assets/photos/pangyo-0.jpg",
     "pangyo-1": "assets/photos/pangyo-1.jpg",
     "suwon-0": "assets/photos/suwon-0.jpg",
@@ -2536,6 +2572,7 @@
     "seomyeon-4": "assets/photos/seomyeon-4.jpg",
     "seomyeon-5": "assets/photos/seomyeon-5.jpg",
     "seomyeon-6": "assets/photos/seomyeon-6.jpg",
+    "seomyeon-7": "assets/photos/seomyeon-7.jpg",
     "haeundae-0": "assets/photos/haeundae-0.jpg",
     "haeundae-1": "assets/photos/haeundae-1.jpg",
     "haeundae-2": "assets/photos/haeundae-2.jpg",
