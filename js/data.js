@@ -399,6 +399,17 @@
         "한강페스티벌_겨울. 당초문·연화문 단청으로 꾸민 대형 포토돔에 꽃신·복주머니를 단 K-크리스마스트리가 있어요. 휴식돔은 K-디저트 장터. 12/19~27, 무료.",
         false,
         "서울 영등포구 여의도동 84-4"
+      ],
+      [
+        "가나디 우체국 팝업",
+        "xmas_market",
+        37.5259,
+        126.9284,
+        "10:30-20:00 (금~일 20:30)",
+        0,
+        "우체부 가나디 콘셉트의 크리스마스 우체국 팝업. 포토존·굿즈·사은품, 12/25 14~17시 인형탈 방문. 사전예약 마감, 09:00 B2(10:30 이후 B1) 현장 웨이팅. 12/31까지.",
+        true,
+        "서울 영등포구 여의대로 108"
       ]
     ]
   },
@@ -638,6 +649,39 @@
         "에스팩토리 D동에서 이틀간 열리는 뷰티·라이프스타일 크리스마스 마켓. 스탬프 투어·공연, 24일 18:00 점등식. 12/23~24.",
         true,
         "서울 성동구 연무장15길 11"
+      ],
+      [
+        "샤넬 홀리데이 팝업",
+        "xmas_market",
+        37.54117,
+        127.05496,
+        "11:00-20:00",
+        0,
+        "스위스 생모리츠 설산·산장을 옮긴 홀리데이 팝업. 눈 내리는 야외 가든·크리스마스트리·스키 포토부스·스노우 룸. 공식 RSVP 사전예약 또는 현장 등록. 12/31까지.",
+        true,
+        "서울 성동구 성수이로7가길 9"
+      ],
+      [
+        "마리떼 홀리데이 팝업",
+        "xmas_market",
+        37.54345,
+        127.0515,
+        "12:00-20:00",
+        0,
+        "성수 연무장길에서 열리는 마리떼 크리스마스 홀리데이 팝업. 연말 선물·시즌 굿즈·포토존, 무료 입장. 12/27까지.",
+        true,
+        "서울 성동구 연무장길 20"
+      ],
+      [
+        "루미·뚱이 메리 머드 크리스마스",
+        "xmas_market",
+        37.54075,
+        127.06068,
+        "11:00-20:00",
+        0,
+        "성수동에서 열리는 크리스마스 캐릭터 팝업. 스탬프 3개 행운 복권·굿즈 캡슐 뽑기, 예약 없이 무료 현장 입장. 12/25까지.",
+        true,
+        "서울 성동구 연무장길 106"
       ]
     ]
   },
@@ -2427,6 +2471,7 @@
     "yeouido-1": "assets/photos/yeouido-1.jpg",
     "yeouido-2": "assets/photos/yeouido-2.jpg",
     "yeouido-3": "assets/photos/yeouido-3.jpg",
+    "yeouido-4": "assets/photos/yeouido-4.jpg",
     "jamsil-0": "assets/photos/jamsil-0.jpg",
     "jamsil-1": "assets/photos/jamsil-1.jpg",
     "jamsil-2": "assets/photos/jamsil-2.jpg",
@@ -2447,6 +2492,9 @@
     "seongsu-6": "assets/photos/seongsu-6.jpg",
     "seongsu-7": "assets/photos/seongsu-7.jpg",
     "seongsu-8": "assets/photos/seongsu-8.jpg",
+    "seongsu-9": "assets/photos/seongsu-9.jpg",
+    "seongsu-10": "assets/photos/seongsu-10.jpg",
+    "seongsu-11": "assets/photos/seongsu-11.jpg",
     "hongdae-0": "assets/photos/hongdae-0.jpg",
     "hongdae-1": "assets/photos/hongdae-1.jpg",
     "hongdae-2": "assets/photos/hongdae-2.jpg",
