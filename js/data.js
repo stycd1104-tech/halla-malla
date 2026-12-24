@@ -410,6 +410,17 @@
         "우체부 가나디 콘셉트의 크리스마스 우체국 팝업. 포토존·굿즈·사은품, 12/25 14~17시 인형탈 방문. 사전예약 마감, 09:00 B2(10:30 이후 B1) 현장 웨이팅. 12/31까지.",
         true,
         "서울 영등포구 여의대로 108"
+      ],
+      [
+        "샵사이다 드림 홀리데이 클로젯",
+        "xmas_market",
+        37.5259,
+        126.9284,
+        "10:30-20:00 (금~일 20:30)",
+        0,
+        "꿈의 옷장 콘셉트로 약 80평 규모로 꾸린 샵사이다 홀리데이 팝업. 해리포터·헬로키티 한정 협업 컬렉션과 무드별 피팅룸, 핑크 트리 포토존·포토부스 체험. 무료 입장. 12/17~31.",
+        true,
+        "서울 영등포구 여의대로 108"
       ]
     ]
   },
@@ -682,6 +693,17 @@
         "성수동에서 열리는 크리스마스 캐릭터 팝업. 스탬프 3개 행운 복권·굿즈 캡슐 뽑기, 예약 없이 무료 현장 입장. 12/25까지.",
         true,
         "서울 성동구 연무장길 106"
+      ],
+      [
+        "몬치치 해피 윈터 팝업",
+        "xmas_market",
+        37.54282,
+        127.05891,
+        "10:30-19:30",
+        0,
+        "겨울 꼬까옷을 입은 한정판 해피 윈터 몬치치 인형·굿즈와 포토존. 입장 시 보딩 패스, SNS 인증 시 스티커 증정(한정 수량). 사전예약 없이 무료 선착순 입장, 12/24 미운영·성탄절 오픈. 12/25~1/17.",
+        true,
+        "서울 성동구 연무장15길 11"
       ]
     ]
   },
@@ -743,6 +765,17 @@
         10000,
         "망원동 골목의 복고풍 카페, 크리스마스 시즌 장식과 시즌 음료를 선보여요.",
         true
+      ],
+      [
+        "뚱랑이의 사랑 뜨개공방",
+        "xmas_market",
+        37.55096,
+        126.92106,
+        "11:00-21:00",
+        0,
+        "2027년 붉은 양의 해를 맞아 양으로 변신한 뚱랑이의 뜨개공방 팝업. 붉은 실과 뜨개질로 꾸민 포근한 공간에서 2027 신년 한정 뚱랑이 굿즈를 만나요. 무료 입장. 12/22~1/24.",
+        true,
+        "서울 마포구 어울마당로 65"
       ]
     ]
   },
@@ -2472,6 +2505,7 @@
     "yeouido-2": "assets/photos/yeouido-2.jpg",
     "yeouido-3": "assets/photos/yeouido-3.jpg",
     "yeouido-4": "assets/photos/yeouido-4.jpg",
+    "yeouido-5": "assets/photos/yeouido-5.jpg",
     "jamsil-0": "assets/photos/jamsil-0.jpg",
     "jamsil-1": "assets/photos/jamsil-1.jpg",
     "jamsil-2": "assets/photos/jamsil-2.jpg",
@@ -2495,11 +2529,13 @@
     "seongsu-9": "assets/photos/seongsu-9.jpg",
     "seongsu-10": "assets/photos/seongsu-10.jpg",
     "seongsu-11": "assets/photos/seongsu-11.jpg",
+    "seongsu-12": "assets/photos/seongsu-12.jpg",
     "hongdae-0": "assets/photos/hongdae-0.jpg",
     "hongdae-1": "assets/photos/hongdae-1.jpg",
     "hongdae-2": "assets/photos/hongdae-2.jpg",
     "hongdae-3": "assets/photos/hongdae-3.jpg",
     "hongdae-4": "assets/photos/hongdae-4.jpg",
+    "hongdae-5": "assets/photos/hongdae-5.jpg",
     "yongsan-0": "assets/photos/yongsan-0.jpg",
     "yongsan-1": "assets/photos/yongsan-1.jpg",
     "yongsan-2": "assets/photos/yongsan-2.jpg",
