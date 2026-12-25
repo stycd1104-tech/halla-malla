@@ -651,17 +651,6 @@
         "서울 광진구 강변북로 2202"
       ],
       [
-        "서울 글로우 소사이어티 크리스마스 마켓",
-        "xmas_market",
-        37.54241,
-        127.0591,
-        "10:00-21:00",
-        0,
-        "에스팩토리 D동에서 이틀간 열리는 뷰티·라이프스타일 크리스마스 마켓. 스탬프 투어·공연, 24일 18:00 점등식. 12/23~24.",
-        true,
-        "서울 성동구 연무장15길 11"
-      ],
-      [
         "샤넬 홀리데이 팝업",
         "xmas_market",
         37.54117,
@@ -704,6 +693,28 @@
         "겨울 꼬까옷을 입은 한정판 해피 윈터 몬치치 인형·굿즈와 포토존. 입장 시 보딩 패스, SNS 인증 시 스티커 증정(한정 수량). 사전예약 없이 무료 선착순 입장, 12/24 미운영·성탄절 오픈. 12/25~1/17.",
         true,
         "서울 성동구 연무장15길 11"
+      ],
+      [
+        "무신사 홀리데이 소담 마켓",
+        "xmas_market",
+        37.54444,
+        127.05546,
+        "11:00-20:00",
+        0,
+        "성수역 4번 출구 소담상회 with 무신사 3층 연말 마켓. 트리 속 브랜드 찾기·랜덤 기프트 박스·위시 트리·호호 간식존. 무료 자유 입장(이벤트는 무신사 앱 회원 대상). 12/21~27.",
+        true,
+        "서울 성동구 아차산로 104"
+      ],
+      [
+        "쿠에른 더 빌리지 홀리데이 팝업",
+        "xmas_market",
+        37.54162,
+        127.05588,
+        "10:00-22:00",
+        0,
+        "야외 테라스를 크리스마스 트리 마을과 폴라베어로 꾸민 홀리데이 팝업. 카페씨떼 핫초콜릿 바와 윈터 컬렉션 전시. 무료 자유 입장. 12/1~1/17.",
+        true,
+        "서울 성동구 성수이로 71"
       ]
     ]
   },
@@ -776,6 +787,17 @@
         "2027년 붉은 양의 해를 맞아 양으로 변신한 뚱랑이의 뜨개공방 팝업. 붉은 실과 뜨개질로 꾸민 포근한 공간에서 2027 신년 한정 뚱랑이 굿즈를 만나요. 무료 입장. 12/22~1/24.",
         true,
         "서울 마포구 어울마당로 65"
+      ],
+      [
+        "주디마리 팝업스토어",
+        "xmas_market",
+        37.55775,
+        126.9265,
+        "11:00-20:00",
+        0,
+        "AK PLAZA 홍대 5층에서 열리는 연말연시 디저트 팝업. 수제 시그니처 푸딩 7종·캐릭터 쿠키·크리스마스 패피마들렌·핸드메이드 굿즈. 자유 입장. 12/25~1/7.",
+        true,
+        "서울 마포구 양화로 188"
       ]
     ]
   },
@@ -1750,15 +1772,6 @@
         "12/18 첫 회 개막. 화이트 트리 숲과 8m 눈사람·크리스마스 마켓·재즈 공연. 12/27까지."
       ],
       [
-        "원주 혁신도시 미리내야행",
-        "xmas_market",
-        37.32529,
-        127.98385,
-        "16:00-22:00",
-        0,
-        "미리내거리 크리스마스 디저트·체험 부스와 인공눈, 모닥불 마시멜로. 12/22~24."
-      ],
-      [
         "오크밸리 크리스마스 마켓",
         "xmas_market",
         37.43504,
@@ -2530,12 +2543,14 @@
     "seongsu-10": "assets/photos/seongsu-10.jpg",
     "seongsu-11": "assets/photos/seongsu-11.jpg",
     "seongsu-12": "assets/photos/seongsu-12.jpg",
+    "seongsu-13": "assets/photos/seongsu-13.jpg",
     "hongdae-0": "assets/photos/hongdae-0.jpg",
     "hongdae-1": "assets/photos/hongdae-1.jpg",
     "hongdae-2": "assets/photos/hongdae-2.jpg",
     "hongdae-3": "assets/photos/hongdae-3.jpg",
     "hongdae-4": "assets/photos/hongdae-4.jpg",
     "hongdae-5": "assets/photos/hongdae-5.jpg",
+    "hongdae-6": "assets/photos/hongdae-6.jpg",
     "yongsan-0": "assets/photos/yongsan-0.jpg",
     "yongsan-1": "assets/photos/yongsan-1.jpg",
     "yongsan-2": "assets/photos/yongsan-2.jpg",
@@ -2616,7 +2631,6 @@
     "chuncheon-3": "assets/photos/chuncheon-3.jpg",
     "wonju-0": "assets/photos/wonju-0.jpg",
     "wonju-1": "assets/photos/wonju-1.jpg",
-    "wonju-2": "assets/photos/wonju-2.jpg",
     "gwangju-0": "assets/photos/gwangju-0.jpg",
     "gwangju-1": "assets/photos/gwangju-1.jpg",
     "gwangju-2": "assets/photos/gwangju-2.jpg",
