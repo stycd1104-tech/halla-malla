@@ -673,17 +673,6 @@
         "서울 성동구 연무장길 20"
       ],
       [
-        "루미·뚱이 메리 머드 크리스마스",
-        "xmas_market",
-        37.54075,
-        127.06068,
-        "11:00-20:00",
-        0,
-        "성수동에서 열리는 크리스마스 캐릭터 팝업. 스탬프 3개 행운 복권·굿즈 캡슐 뽑기, 예약 없이 무료 현장 입장. 12/25까지.",
-        true,
-        "서울 성동구 연무장길 106"
-      ],
-      [
         "몬치치 해피 윈터 팝업",
         "xmas_market",
         37.54282,
@@ -715,6 +704,17 @@
         "야외 테라스를 크리스마스 트리 마을과 폴라베어로 꾸민 홀리데이 팝업. 카페씨떼 핫초콜릿 바와 윈터 컬렉션 전시. 무료 자유 입장. 12/1~1/17.",
         true,
         "서울 성동구 성수이로 71"
+      ],
+      [
+        "닌텐도 게임 캐릭터 팝업 (팝콘D스퀘어)",
+        "xmas_market",
+        37.54367,
+        127.05374,
+        "11:00-20:00",
+        0,
+        "팝콘D스퀘어 성수점 5층에서 열리는 닌텐도 게임 캐릭터 팝업. 마리오·동물의 숲·별의 커비·피크민 굿즈와 한정 제품, 무료 자유 입장. 12/18~1/24.",
+        true,
+        "서울 성동구 연무장길 37-29"
       ]
     ]
   },
@@ -798,6 +798,28 @@
         "AK PLAZA 홍대 5층에서 열리는 연말연시 디저트 팝업. 수제 시그니처 푸딩 7종·캐릭터 쿠키·크리스마스 패피마들렌·핸드메이드 굿즈. 자유 입장. 12/25~1/7.",
         true,
         "서울 마포구 양화로 188"
+      ],
+      [
+        "박살! 쿵야 레스토랑즈 팝업스토어",
+        "xmas_market",
+        37.55775,
+        126.9265,
+        "11:00-22:00 (주말 10:30-22:00)",
+        0,
+        "AK PLAZA 홍대 1층에서 열리는 쿵야 레스토랑즈 팝업. 2027 캘린더·인형 키링 등 굿즈와 SNS 인증·구매 특전, 무료 자유 입장. 12/25~1/7.",
+        true,
+        "서울 마포구 양화로 188"
+      ],
+      [
+        "산엑스 유니버스 팝업스토어",
+        "xmas_market",
+        37.55775,
+        126.9265,
+        "11:00-22:00 (주말·공휴일 10:30-22:00)",
+        0,
+        "AK PLAZA 홍대 2층에서 열리는 해외 한정 산엑스 유니버스 팝업. 리락쿠마·스밋코구라시 등 하트·핑크 테마 굿즈와 포토부스, 무료 입장. 12/11~1/10.",
+        true,
+        "서울 마포구 양화로 188"
       ]
     ]
   },
@@ -857,17 +879,6 @@
         "10:30-20:30 (금·토 21:00)",
         0,
         "아이파크몰 용산점 리빙파크 6층에서 열리는 산리오 크리스마스 기프트샵 팝업. 평일 현장예약, 주말 사전·현장예약. 12/27까지.",
-        true,
-        "서울 용산구 한강대로23길 55"
-      ],
-      [
-        "참깨라면 해피 크리스마스 마켓",
-        "xmas_market",
-        37.52968,
-        126.96478,
-        "10:00-20:00",
-        0,
-        "오뚜기×코레일유통물류가 KTX 용산역 맞이방 중앙에 꾸민 참깨라면 크리스마스 마켓. 편지쓰기·포토부스·뽑기 체험. 12/25까지.",
         true,
         "서울 용산구 한강대로23길 55"
       ]
@@ -1898,15 +1909,6 @@
     "addr": "제주 제주시",
     "places": [
       [
-        "제주 크리스마스 빌리지",
-        "xmas_light",
-        33.48102,
-        126.54284,
-        "10:00-21:00",
-        0,
-        "제주성안교회 앞마당 빛 터널과 PEACE 조형물, 금빛 트리·나무 마구간 포토존. 12/25까지."
-      ],
-      [
         "평화의 가로수길 (아라동 트리니팅)",
         "xmas_light",
         33.4815,
@@ -2239,17 +2241,6 @@
         "12/18 점등한 1.1km 온천천 겨울 빛축제. 12/31까지 인공눈·버스킹, 조명은 2/10까지.",
         false,
         "부산 동래구 온천천로 451"
-      ],
-      [
-        "삼정타워 스위트마켓 (크리스마스 디저트 마켓)",
-        "xmas_market",
-        35.15301,
-        129.05961,
-        "11:00-22:00 (금·토 22:30)",
-        0,
-        "서면 삼정타워 5층에 디저트 브랜드 7곳(케이크·과일모찌·젤라토·쿠키)이 모인 크리스마스 디저트 마켓. 12/25까지.",
-        true,
-        "부산 부산진구 중앙대로 672"
       ]
     ]
   },
@@ -2279,15 +2270,6 @@
         "18:00-23:00",
         0,
         "겨울 바다 백사장에 세워진 12m 배 조형물과 루돌프·트리 포토존, 성탄절 인공 눈."
-      ],
-      [
-        "크리스마스 빌리지 부산 (영화의전당)",
-        "xmas_tree",
-        35.17104,
-        129.12708,
-        "16:00-22:00 (주말 11:00-22:00)",
-        5900,
-        "영화의전당 광장의 큰 트리·눈 연출·산장과 연회장, 버스킹이 있는 유료 크리스마스 마을. 12/25까지."
       ],
       [
         "신세계 센텀시티 홀리데이 마켓",
@@ -2551,12 +2533,13 @@
     "hongdae-4": "assets/photos/hongdae-4.jpg",
     "hongdae-5": "assets/photos/hongdae-5.jpg",
     "hongdae-6": "assets/photos/hongdae-6.jpg",
+    "hongdae-7": "assets/photos/hongdae-7.jpg",
+    "hongdae-8": "assets/photos/hongdae-8.jpg",
     "yongsan-0": "assets/photos/yongsan-0.jpg",
     "yongsan-1": "assets/photos/yongsan-1.jpg",
     "yongsan-2": "assets/photos/yongsan-2.jpg",
     "yongsan-3": "assets/photos/yongsan-3.jpg",
     "yongsan-4": "assets/photos/yongsan-4.jpg",
-    "yongsan-5": "assets/photos/yongsan-5.jpg",
     "beomgye-0": "assets/photos/beomgye-0.jpg",
     "beomgye-1": "assets/photos/beomgye-1.jpg",
     "beomgye-2": "assets/photos/beomgye-2.jpg",
@@ -2643,7 +2626,6 @@
     "jeju-0": "assets/photos/jeju-0.jpg",
     "jeju-1": "assets/photos/jeju-1.jpg",
     "jeju-2": "assets/photos/jeju-2.jpg",
-    "jeju-3": "assets/photos/jeju-3.jpg",
     "seogwipo-0": "assets/photos/seogwipo-0.jpg",
     "seogwipo-1": "assets/photos/seogwipo-1.jpg",
     "seogwipo-2": "assets/photos/seogwipo-2.jpg",
@@ -2670,12 +2652,10 @@
     "seomyeon-4": "assets/photos/seomyeon-4.jpg",
     "seomyeon-5": "assets/photos/seomyeon-5.jpg",
     "seomyeon-6": "assets/photos/seomyeon-6.jpg",
-    "seomyeon-7": "assets/photos/seomyeon-7.jpg",
     "haeundae-0": "assets/photos/haeundae-0.jpg",
     "haeundae-1": "assets/photos/haeundae-1.jpg",
     "haeundae-2": "assets/photos/haeundae-2.jpg",
     "haeundae-3": "assets/photos/haeundae-3.jpg",
-    "haeundae-4": "assets/photos/haeundae-4.jpg",
     "ulsan-0": "assets/photos/ulsan-0.jpg",
     "ulsan-1": "assets/photos/ulsan-1.jpg",
     "ulsan-2": "assets/photos/ulsan-2.jpg",
