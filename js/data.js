@@ -421,6 +421,17 @@
         "꿈의 옷장 콘셉트로 약 80평 규모로 꾸린 샵사이다 홀리데이 팝업. 해리포터·헬로키티 한정 협업 컬렉션과 무드별 피팅룸, 핑크 트리 포토존·포토부스 체험. 무료 입장. 12/17~31.",
         true,
         "서울 영등포구 여의대로 108"
+      ],
+      [
+        "텔레토비 BIG HUGS! 팝업스토어",
+        "xmas_market",
+        37.5259,
+        126.9284,
+        "10:30-20:00 (금~일 20:30)",
+        0,
+        "더현대 서울 지하 2층 아이코닉 E/S. 눈 덮인 텔레토비 동산 포토존과 신규 인형·포토이즘·가챠. 12/24~30.",
+        true,
+        "서울 영등포구 여의대로 108"
       ]
     ]
   },
@@ -488,6 +499,17 @@
         0,
         "12/18 개장한 국내 첫 공식 TOP TOY 크리스마스 팝업. 노미·메이메이 등 170여 종 전시. 1/3까지.",
         true
+      ],
+      [
+        "듀오링고 듀오마트 서울",
+        "xmas_market",
+        37.51371,
+        127.1043,
+        "10:30-22:00 (입장 마감 21:30)",
+        0,
+        "롯데월드몰 지하 1층 케이스티파이 옆. 편의점 콘셉트 한국 한정 굿즈·크리스마스 위시 트리·럭키드로우(당일 레슨 인증 필수). 12/21~30.",
+        true,
+        "서울 송파구 올림픽로 300"
       ]
     ]
   },
@@ -820,6 +842,17 @@
         "AK PLAZA 홍대 2층에서 열리는 해외 한정 산엑스 유니버스 팝업. 리락쿠마·스밋코구라시 등 하트·핑크 테마 굿즈와 포토부스, 무료 입장. 12/11~1/10.",
         true,
         "서울 마포구 양화로 188"
+      ],
+      [
+        "BT21 10주년 팝업 (LOVE HOUSE)",
+        "xmas_market",
+        37.55575,
+        126.92167,
+        "11:00-22:00",
+        0,
+        "케이팝스퀘어 홍대. BT21 10주년 기념 초기 원화·핸드프린팅 전시와 홈파티 포토존. 12/16~1/12.",
+        true,
+        "서울 마포구 양화로 141"
       ]
     ]
   },
@@ -2311,15 +2344,6 @@
         "태화강 국가정원 트리 점등과 성탄 조명, 겨울 야경축제. 1/3까지."
       ],
       [
-        "울산대공원 크리스마스 마켓",
-        "xmas_market",
-        35.53098,
-        129.29392,
-        "17:00-22:00 (금·토)",
-        0,
-        "울산대공원에서 금·토 저녁 열리는 겨울밤 크리스마스 마켓. 12/26까지."
-      ],
-      [
         "성남동 눈꽃축제",
         "xmas_light",
         35.55373,
@@ -2501,12 +2525,14 @@
     "yeouido-3": "assets/photos/yeouido-3.jpg",
     "yeouido-4": "assets/photos/yeouido-4.jpg",
     "yeouido-5": "assets/photos/yeouido-5.jpg",
+    "yeouido-6": "assets/photos/yeouido-6.jpg",
     "jamsil-0": "assets/photos/jamsil-0.jpg",
     "jamsil-1": "assets/photos/jamsil-1.jpg",
     "jamsil-2": "assets/photos/jamsil-2.jpg",
     "jamsil-3": "assets/photos/jamsil-3.jpg",
     "jamsil-4": "assets/photos/jamsil-4.jpg",
     "jamsil-5": "assets/photos/jamsil-5.jpg",
+    "jamsil-6": "assets/photos/jamsil-6.jpg",
     "gangnam-0": "assets/photos/gangnam-0.jpg",
     "gangnam-1": "assets/photos/gangnam-1.jpg",
     "gangnam-2": "assets/photos/gangnam-2.jpg",
@@ -2535,6 +2561,7 @@
     "hongdae-6": "assets/photos/hongdae-6.jpg",
     "hongdae-7": "assets/photos/hongdae-7.jpg",
     "hongdae-8": "assets/photos/hongdae-8.jpg",
+    "hongdae-9": "assets/photos/hongdae-9.jpg",
     "yongsan-0": "assets/photos/yongsan-0.jpg",
     "yongsan-1": "assets/photos/yongsan-1.jpg",
     "yongsan-2": "assets/photos/yongsan-2.jpg",
@@ -2659,7 +2686,6 @@
     "ulsan-0": "assets/photos/ulsan-0.jpg",
     "ulsan-1": "assets/photos/ulsan-1.jpg",
     "ulsan-2": "assets/photos/ulsan-2.jpg",
-    "ulsan-3": "assets/photos/ulsan-3.jpg",
     "changwon-0": "assets/photos/changwon-0.jpg",
     "changwon-1": "assets/photos/changwon-1.jpg",
     "changwon-2": "assets/photos/changwon-2.jpg",
