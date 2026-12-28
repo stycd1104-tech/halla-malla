@@ -390,17 +390,6 @@
         true
       ],
       [
-        "여의도 한강공원 봄ON한강 — K-크리스마스트리",
-        "xmas_tree",
-        37.52787,
-        126.93339,
-        "13:00-20:00",
-        0,
-        "한강페스티벌_겨울. 당초문·연화문 단청으로 꾸민 대형 포토돔에 꽃신·복주머니를 단 K-크리스마스트리가 있어요. 휴식돔은 K-디저트 장터. 12/19~27, 무료.",
-        false,
-        "서울 영등포구 여의도동 84-4"
-      ],
-      [
         "가나디 우체국 팝업",
         "xmas_market",
         37.5259,
@@ -662,17 +651,6 @@
         true
       ],
       [
-        "한강플플 크리스마스 캔디케인 (뚝섬 자벌레)",
-        "xmas_market",
-        37.52994,
-        127.0653,
-        "10:00-19:00 (금·토 22:00, 일 20:00, 월 휴관)",
-        0,
-        "뚝섬한강공원 한강플플 1·3층을 캔디케인과 트리 포토존으로 꾸민 무료 크리스마스 팝업. 만들기 체험·캐럴 공연, 12/24~27 13:00~21:00 로맨틱한강 크리스마스 마켓 연계. 12/27까지.",
-        true,
-        "서울 광진구 강변북로 2202"
-      ],
-      [
         "샤넬 홀리데이 팝업",
         "xmas_market",
         37.54117,
@@ -684,17 +662,6 @@
         "서울 성동구 성수이로7가길 9"
       ],
       [
-        "마리떼 홀리데이 팝업",
-        "xmas_market",
-        37.54345,
-        127.0515,
-        "12:00-20:00",
-        0,
-        "성수 연무장길에서 열리는 마리떼 크리스마스 홀리데이 팝업. 연말 선물·시즌 굿즈·포토존, 무료 입장. 12/27까지.",
-        true,
-        "서울 성동구 연무장길 20"
-      ],
-      [
         "몬치치 해피 윈터 팝업",
         "xmas_market",
         37.54282,
@@ -704,17 +671,6 @@
         "겨울 꼬까옷을 입은 한정판 해피 윈터 몬치치 인형·굿즈와 포토존. 입장 시 보딩 패스, SNS 인증 시 스티커 증정(한정 수량). 사전예약 없이 무료 선착순 입장, 12/24 미운영·성탄절 오픈. 12/25~1/17.",
         true,
         "서울 성동구 연무장15길 11"
-      ],
-      [
-        "무신사 홀리데이 소담 마켓",
-        "xmas_market",
-        37.54444,
-        127.05546,
-        "11:00-20:00",
-        0,
-        "성수역 4번 출구 소담상회 with 무신사 3층 연말 마켓. 트리 속 브랜드 찾기·랜덤 기프트 박스·위시 트리·호호 간식존. 무료 자유 입장(이벤트는 무신사 앱 회원 대상). 12/21~27.",
-        true,
-        "서울 성동구 아차산로 104"
       ],
       [
         "쿠에른 더 빌리지 홀리데이 팝업",
@@ -737,6 +693,17 @@
         "팝콘D스퀘어 성수점 5층에서 열리는 닌텐도 게임 캐릭터 팝업. 마리오·동물의 숲·별의 커비·피크민 굿즈와 한정 제품, 무료 자유 입장. 12/18~1/24.",
         true,
         "서울 성동구 연무장길 37-29"
+      ],
+      [
+        "러퓸 더 기프트 호텔 (THE GIFT HOTEL)",
+        "xmas_market",
+        37.54311,
+        127.05348,
+        "12:00-20:00 (입장 마감 19:30)",
+        0,
+        "STAGE35 성수 1~3층. 호텔 체크인 콘셉트 체험형 팝업. 위시트리룸·AI 마음의 방·향 체험·편지 쓰기와 카페 라운지, 카카오톡 채널 추가 시 무료 입장. 12/18~1/10.",
+        true,
+        "서울 성동구 연무장길 35"
       ]
     ]
   },
@@ -853,6 +820,17 @@
         "케이팝스퀘어 홍대. BT21 10주년 기념 초기 원화·핸드프린팅 전시와 홈파티 포토존. 12/16~1/12.",
         true,
         "서울 마포구 양화로 141"
+      ],
+      [
+        "푸른상자 팝업스토어",
+        "xmas_market",
+        37.55769,
+        126.92543,
+        "11:00-20:00",
+        0,
+        "FANBASE 홍대 LC타워 별관 지하 2층. 애니메이션 푸른 상자 공식 굿즈 팝업. 포토존과 한정 굿즈, 무료 입장(혼잡 시 입구 나우웨이팅 등록). 12/24~1/3.",
+        true,
+        "서울 마포구 양화로 178-5"
       ]
     ]
   },
@@ -905,13 +883,13 @@
         true
       ],
       [
-        "산리오캐릭터즈 물음표 상점 : Christmas Gift Shop",
+        "캡콤 스토어 서울 (CAPCOM STORE SEOUL)",
         "xmas_market",
-        37.52882,
-        126.96453,
-        "10:30-20:30 (금·토 21:00)",
+        37.52985,
+        126.9648,
+        "10:30-22:00",
         0,
-        "아이파크몰 용산점 리빙파크 6층에서 열리는 산리오 크리스마스 기프트샵 팝업. 평일 현장예약, 주말 사전·현장예약. 12/27까지.",
+        "아이파크몰 용산점 리빙파크 3층 도파민 스테이션. 캡콤 한국 첫 단독 팝업. 몬스터헌터·바이오하자드·역전재판·스트리트 파이터 굿즈와 피규어 전시·포토존, 무료 현장 웨이팅(현금 결제 불가). 12/28~1/10.",
         true,
         "서울 용산구 한강대로23길 55"
       ]
@@ -1161,16 +1139,6 @@
         "북유럽 스키 마을 테마의 크리스마스 마켓 라 포레 드 파라다이스와 18~21시 미디어파사드. 1/3까지."
       ],
       [
-        "인스파이어 오로라 크리스마스 마켓",
-        "xmas_market",
-        37.50006,
-        126.53585,
-        "11:00-21:00",
-        0,
-        "인스파이어 아레나에서 열리는 겨울 크리스마스 마켓과 조명 연출. 12/18~27.",
-        true
-      ],
-      [
         "카페 아테리토",
         "xmas_cafe",
         37.4915,
@@ -1344,37 +1312,6 @@
     ]
   },
   {
-    "id": "ilsan",
-    "name": "고양 일산·삼송",
-    "sub": "3호선 삼송 · 일산",
-    "group": "gyeongin",
-    "lat": 37.66,
-    "lng": 126.769,
-    "addr": "경기 고양시",
-    "places": [
-      [
-        "스타필드 고양 별빛 소원숲",
-        "xmas_tree",
-        37.64698,
-        126.89478,
-        "10:00-22:00",
-        0,
-        "8m 소원트리와 100그루 트리가 만든 별빛 숲, 크리스마스 마켓과 소원 카드 체험. 12/27까지.",
-        true
-      ],
-      [
-        "스타필드 고양 12/25 캐롤 공연",
-        "xmas_light",
-        37.64698,
-        126.89478,
-        "13:00·15:00",
-        0,
-        "크리스마스 당일 소원숲에서 어쿠스틱 듀오와 클래식 앙상블 캐럴 공연이 열려요.",
-        true
-      ]
-    ]
-  },
-  {
     "id": "hanam",
     "name": "하남·미사",
     "sub": "5호선 하남검단산 · 하남시청",
@@ -1390,7 +1327,7 @@
         127.22386,
         "10:00-22:00",
         0,
-        "1층 사우스 아트리움에 9m 레고 트리와 산타 공방·체험존, BYD 크리스마스 팝업(12/18~27). 1/17까지.",
+        "1층 사우스 아트리움에 9m 레고 트리와 산타 공방·체험존. 1/17까지.",
         true
       ],
       [
@@ -1556,15 +1493,6 @@
         "24시간 (점등)",
         0,
         "중앙도서관 앞 진리의 광장에 선 높이 11m 대형 성탄목."
-      ],
-      [
-        "엑스포과학공원 한빛탑 메리 한빛 크리스마스",
-        "xmas_market",
-        36.37575,
-        127.38802,
-        "12/25 17:30-21:00",
-        0,
-        "크리스마스 당일 한빛탑 광장에서 캐럴 콘서트와 수공예 마켓·푸드트럭이 열려요."
       ]
     ]
   },
@@ -1713,9 +1641,9 @@
         "xmas_tree",
         37.75342,
         128.90018,
-        "17:00-22:00 (본행사 11:00-21:00)",
+        "17:00-22:00",
         0,
-        "월화거리 대형 트리·빛의 터널과 크리스마스 마켓(12/23~27), 조명은 1/9까지."
+        "월화거리 대형 트리·빛의 터널과 겨울 조명. 크리스마스 마켓·공연은 12/27 종료, 트리·조명은 1/9까지."
       ],
       [
         "안목해변 크리스마스트리",
@@ -1757,15 +1685,6 @@
     "addr": "강원 춘천시",
     "places": [
       [
-        "레고랜드 코리아 리조트 크리스마스",
-        "xmas_tree",
-        37.88223,
-        127.69665,
-        "10:00-17:00 (12/25~26 18:00)",
-        32000,
-        "레고 브릭 크리스마스 트리와 브릭쇼, 산타 썰매 레이싱. 12/27까지(휴장일 확인)."
-      ],
-      [
         "스타벅스 더춘천의암호R",
         "xmas_cafe",
         37.86391,
@@ -1784,45 +1703,6 @@
         10000,
         "겨울마다 트리로 유명한 춘천 카페, 넓은 창으로 호수 풍경을 봐요.",
         true
-      ],
-      [
-        "춘천인형극장 코코바우 이글루",
-        "xmas_cafe",
-        37.92153,
-        127.72022,
-        "12:00-17:00 (12/25~26)",
-        0,
-        "인형극장 실내·야외가 이글루 겨울 마을로 변신, 인형극·체험·선물 가게가 열려요.",
-        true
-      ]
-    ]
-  },
-  {
-    "id": "wonju",
-    "name": "원주·횡성",
-    "sub": "원주 혁신도시 · 횡성",
-    "group": "chunggang",
-    "lat": 37.417,
-    "lng": 127.926,
-    "addr": "강원 원주시·횡성군",
-    "places": [
-      [
-        "횡성 트윙클 크리스마스가든",
-        "xmas_light",
-        37.49002,
-        127.97611,
-        "17:00-21:00",
-        0,
-        "12/18 첫 회 개막. 화이트 트리 숲과 8m 눈사람·크리스마스 마켓·재즈 공연. 12/27까지."
-      ],
-      [
-        "오크밸리 크리스마스 마켓",
-        "xmas_market",
-        37.43504,
-        127.81808,
-        "10:00-21:00",
-        0,
-        "힐스빌리지 타워C 테라스 마켓과 버스킹, 대형 눈사람 포토존. 12/24~26."
       ]
     ]
   },
@@ -1843,15 +1723,6 @@
         "24시간 (일몰 후 점등)",
         0,
         "광장을 가득 채운 대형 트리와 조명, 거리 캐럴 버스킹. 1/31까지."
-      ],
-      [
-        "ACC 윈터 페스타",
-        "xmas_market",
-        35.14663,
-        126.91992,
-        "17:00-21:00",
-        0,
-        "아시아문화광장 유럽식 마켓과 회전목마, 18·19·20시 스노우 타임. 12/18~27."
       ],
       [
         "양림오거리 크리스마스 문화축제",
@@ -2008,15 +1879,6 @@
         "10:00-21:00 (입장 20:00 마감)",
         12000,
         "13개 테마 정원과 소망의 연못 주변 트리·조명, 깡통기차를 타는 크리스마스 정원. 12/31까지."
-      ],
-      [
-        "자구리문화예술공원 비치 크리스마스",
-        "xmas_market",
-        33.24218,
-        126.56719,
-        "18:00-22:00",
-        0,
-        "서귀포 바닷가 공원에 윈터마켓과 크리스마스 콘서트가 열려요. 12/17~24."
       ]
     ]
   },
@@ -2456,15 +2318,6 @@
         "철길숲 분수광장 초대형 트리와 빛 조형물 성탄문화거리, 시청 트리와 도보 코스."
       ],
       [
-        "헬로 윈터 빌리지 인 포항 (육거리)",
-        "xmas_market",
-        36.03971,
-        129.36642,
-        "12/19 11:00-19:00 (체험 12/19~20·24~26)",
-        0,
-        "포항 중앙상가·육거리 일대에서 열리는 국제 겨울 축제. 글로벌 윈터 마켓·거리 공연·글로벌 윈터 하우스가 열려요."
-      ],
-      [
         "슈슈모아",
         "xmas_cafe",
         36.06034,
@@ -2525,7 +2378,6 @@
     "yeouido-3": "assets/photos/yeouido-3.jpg",
     "yeouido-4": "assets/photos/yeouido-4.jpg",
     "yeouido-5": "assets/photos/yeouido-5.jpg",
-    "yeouido-6": "assets/photos/yeouido-6.jpg",
     "jamsil-0": "assets/photos/jamsil-0.jpg",
     "jamsil-1": "assets/photos/jamsil-1.jpg",
     "jamsil-2": "assets/photos/jamsil-2.jpg",
@@ -2550,8 +2402,6 @@
     "seongsu-9": "assets/photos/seongsu-9.jpg",
     "seongsu-10": "assets/photos/seongsu-10.jpg",
     "seongsu-11": "assets/photos/seongsu-11.jpg",
-    "seongsu-12": "assets/photos/seongsu-12.jpg",
-    "seongsu-13": "assets/photos/seongsu-13.jpg",
     "hongdae-0": "assets/photos/hongdae-0.jpg",
     "hongdae-1": "assets/photos/hongdae-1.jpg",
     "hongdae-2": "assets/photos/hongdae-2.jpg",
@@ -2562,6 +2412,7 @@
     "hongdae-7": "assets/photos/hongdae-7.jpg",
     "hongdae-8": "assets/photos/hongdae-8.jpg",
     "hongdae-9": "assets/photos/hongdae-9.jpg",
+    "hongdae-10": "assets/photos/hongdae-10.jpg",
     "yongsan-0": "assets/photos/yongsan-0.jpg",
     "yongsan-1": "assets/photos/yongsan-1.jpg",
     "yongsan-2": "assets/photos/yongsan-2.jpg",
@@ -2589,7 +2440,6 @@
     "yeongjong-0": "assets/photos/yeongjong-0.jpg",
     "yeongjong-1": "assets/photos/yeongjong-1.jpg",
     "yeongjong-2": "assets/photos/yeongjong-2.jpg",
-    "yeongjong-3": "assets/photos/yeongjong-3.jpg",
     "openport-0": "assets/photos/openport-0.jpg",
     "openport-1": "assets/photos/openport-1.jpg",
     "openport-2": "assets/photos/openport-2.jpg",
@@ -2602,8 +2452,6 @@
     "suwon-2": "assets/photos/suwon-2.jpg",
     "suwon-3": "assets/photos/suwon-3.jpg",
     "suwon-4": "assets/photos/suwon-4.jpg",
-    "ilsan-0": "assets/photos/ilsan-0.jpg",
-    "ilsan-1": "assets/photos/ilsan-1.jpg",
     "hanam-0": "assets/photos/hanam-0.jpg",
     "hanam-1": "assets/photos/hanam-1.jpg",
     "bucheon-0": "assets/photos/bucheon-0.jpg",
@@ -2619,7 +2467,6 @@
     "daejeon-4": "assets/photos/daejeon-4.jpg",
     "daejeon-5": "assets/photos/daejeon-5.jpg",
     "daejeon-6": "assets/photos/daejeon-6.jpg",
-    "daejeon-7": "assets/photos/daejeon-7.jpg",
     "cheonan-0": "assets/photos/cheonan-0.jpg",
     "cheonan-1": "assets/photos/cheonan-1.jpg",
     "cheonan-2": "assets/photos/cheonan-2.jpg",
@@ -2637,15 +2484,10 @@
     "gangneung-3": "assets/photos/gangneung-3.jpg",
     "chuncheon-0": "assets/photos/chuncheon-0.jpg",
     "chuncheon-1": "assets/photos/chuncheon-1.jpg",
-    "chuncheon-2": "assets/photos/chuncheon-2.jpg",
-    "chuncheon-3": "assets/photos/chuncheon-3.jpg",
-    "wonju-0": "assets/photos/wonju-0.jpg",
-    "wonju-1": "assets/photos/wonju-1.jpg",
     "gwangju-0": "assets/photos/gwangju-0.jpg",
     "gwangju-1": "assets/photos/gwangju-1.jpg",
     "gwangju-2": "assets/photos/gwangju-2.jpg",
     "gwangju-3": "assets/photos/gwangju-3.jpg",
-    "gwangju-4": "assets/photos/gwangju-4.jpg",
     "jeonju-0": "assets/photos/jeonju-0.jpg",
     "jeonju-1": "assets/photos/jeonju-1.jpg",
     "jeonju-2": "assets/photos/jeonju-2.jpg",
@@ -2656,7 +2498,6 @@
     "seogwipo-0": "assets/photos/seogwipo-0.jpg",
     "seogwipo-1": "assets/photos/seogwipo-1.jpg",
     "seogwipo-2": "assets/photos/seogwipo-2.jpg",
-    "seogwipo-3": "assets/photos/seogwipo-3.jpg",
     "yeosu-0": "assets/photos/yeosu-0.jpg",
     "yeosu-1": "assets/photos/yeosu-1.jpg",
     "yeosu-2": "assets/photos/yeosu-2.jpg",
@@ -2696,8 +2537,7 @@
     "pohang-1": "assets/photos/pohang-1.jpg",
     "pohang-2": "assets/photos/pohang-2.jpg",
     "pohang-3": "assets/photos/pohang-3.jpg",
-    "pohang-4": "assets/photos/pohang-4.jpg",
-    "pohang-5": "assets/photos/pohang-5.jpg"
+    "pohang-4": "assets/photos/pohang-4.jpg"
   };
 
   /* 내장 데이터를 런타임 장소 객체로 변환 */
