@@ -831,6 +831,17 @@
         "FANBASE 홍대 LC타워 별관 지하 2층. 애니메이션 푸른 상자 공식 굿즈 팝업. 포토존과 한정 굿즈, 무료 입장(혼잡 시 입구 나우웨이팅 등록). 12/24~1/3.",
         true,
         "서울 마포구 양화로 178-5"
+      ],
+      [
+        "슈가슈가룬 팝업스토어 @ 홍대",
+        "xmas_market",
+        37.55775,
+        126.9265,
+        "11:00-22:00 (토·일 10:30-22:00)",
+        0,
+        "AK PLAZA 홍대 4층 LIMITION. 슈가슈가룬 원화 굿즈·한정 특전(2만원 엽서·5만원 코스터). 무료 입장. 12/29~1/3 네이버 사전예약(29일 워크인 불가, 30일~1/3 노쇼 현장 대기), 1/4~26 자유 입장.",
+        true,
+        "서울 마포구 양화로 188"
       ]
     ]
   },
@@ -1308,6 +1319,17 @@
         "09:00-18:00 (외부 24시간)",
         0,
         "화성행궁 광장과 성곽길의 은은한 야간 조명, 행리단길 카페 골목과 이어져요."
+      ],
+      [
+        "슈가슈가룬 팝업스토어 @ 수원",
+        "xmas_market",
+        37.26559,
+        127.00018,
+        "10:30-22:00",
+        0,
+        "AK PLAZA 수원 5층 팝토피아 SMG STORE. 슈가슈가룬 원화 굿즈·한정 특전(2만원 엽서·5만원 코스터). 무료 입장. 12/29~1/3 네이버 사전예약(29일 워크인 불가, 30일~1/3 노쇼 현장 대기), 1/4~26 자유 입장.",
+        true,
+        "경기 수원시 팔달구 덕영대로 924"
       ]
     ]
   },
@@ -2206,15 +2228,6 @@
         "태화강 국가정원 트리 점등과 성탄 조명, 겨울 야경축제. 1/3까지."
       ],
       [
-        "성남동 눈꽃축제",
-        "xmas_light",
-        35.55373,
-        129.31903,
-        "17:00-22:00",
-        0,
-        "성남동 젊음의거리 인공눈과 공연이 펼쳐지는 크리스마스 눈꽃 축제. 12/24~28."
-      ],
-      [
         "호텔현대 바이 라한 울산 금빛 소나무",
         "xmas_light",
         35.5196,
@@ -2413,6 +2426,7 @@
     "hongdae-8": "assets/photos/hongdae-8.jpg",
     "hongdae-9": "assets/photos/hongdae-9.jpg",
     "hongdae-10": "assets/photos/hongdae-10.jpg",
+    "hongdae-11": "assets/photos/hongdae-11.jpg",
     "yongsan-0": "assets/photos/yongsan-0.jpg",
     "yongsan-1": "assets/photos/yongsan-1.jpg",
     "yongsan-2": "assets/photos/yongsan-2.jpg",
@@ -2452,6 +2466,7 @@
     "suwon-2": "assets/photos/suwon-2.jpg",
     "suwon-3": "assets/photos/suwon-3.jpg",
     "suwon-4": "assets/photos/suwon-4.jpg",
+    "suwon-5": "assets/photos/suwon-5.jpg",
     "hanam-0": "assets/photos/hanam-0.jpg",
     "hanam-1": "assets/photos/hanam-1.jpg",
     "bucheon-0": "assets/photos/bucheon-0.jpg",
@@ -2526,7 +2541,6 @@
     "haeundae-3": "assets/photos/haeundae-3.jpg",
     "ulsan-0": "assets/photos/ulsan-0.jpg",
     "ulsan-1": "assets/photos/ulsan-1.jpg",
-    "ulsan-2": "assets/photos/ulsan-2.jpg",
     "changwon-0": "assets/photos/changwon-0.jpg",
     "changwon-1": "assets/photos/changwon-1.jpg",
     "changwon-2": "assets/photos/changwon-2.jpg",
