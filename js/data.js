@@ -704,6 +704,17 @@
         "STAGE35 성수 1~3층. 호텔 체크인 콘셉트 체험형 팝업. 위시트리룸·AI 마음의 방·향 체험·편지 쓰기와 카페 라운지, 카카오톡 채널 추가 시 무료 입장. 12/18~1/10.",
         true,
         "서울 성동구 연무장길 35"
+      ],
+      [
+        "버츠비 BEE THE BALM – 버티의 작업실",
+        "xmas_market",
+        37.54172,
+        127.05821,
+        "11:00-20:00",
+        0,
+        "무신사 뷰티 스페이스 1(연무장길 81). 꿀벌 버티의 겨울 작업실 콘셉트 립밤 블라인드 시향·트라이 존, 버티 스티커 증정과 꽝 없는 가챠 이벤트. 무료 입장. 12/30~1/10.",
+        true,
+        "서울 성동구 연무장길 81"
       ]
     ]
   },
@@ -901,6 +912,17 @@
         "10:30-22:00",
         0,
         "아이파크몰 용산점 리빙파크 3층 도파민 스테이션. 캡콤 한국 첫 단독 팝업. 몬스터헌터·바이오하자드·역전재판·스트리트 파이터 굿즈와 피규어 전시·포토존, 무료 현장 웨이팅(현금 결제 불가). 12/28~1/10.",
+        true,
+        "서울 용산구 한강대로23길 55"
+      ],
+      [
+        "만두기 24시 사우나 팝업",
+        "xmas_market",
+        37.52985,
+        126.9648,
+        "10:30-22:00 (입장 마감 21:30)",
+        0,
+        "아이파크몰 용산점 리빙파크 3층 도파민 스테이션 더 팝업. 안경만두×꺅두기 첫 공동 사우나 콘셉트 팝업, 한정 굿즈 140종. 네이버 사전예약 또는 매일 10:00 현장 예약(실물 신분증 필수). 12/30~1/6.",
         true,
         "서울 용산구 한강대로23길 55"
       ]
@@ -1478,16 +1500,6 @@
         "18:00-23:00",
         0,
         "214m 초대형 LED 스카이로드 영상 쇼와 광장 중앙 대형 크리스마스트리."
-      ],
-      [
-        "대전신세계 Art & Science 홀리데이 마켓",
-        "xmas_market",
-        36.37519,
-        127.38218,
-        "10:30-20:00",
-        15000,
-        "6층 아트테라스 4m 트리와 포토존, 오너먼트·오르골 등 7개 브랜드 홀리데이 마켓. 12/29까지.",
-        true
       ],
       [
         "현대프리미엄아울렛 대전 크리스마스 인 뉴욕 시티",
@@ -2415,6 +2427,7 @@
     "seongsu-9": "assets/photos/seongsu-9.jpg",
     "seongsu-10": "assets/photos/seongsu-10.jpg",
     "seongsu-11": "assets/photos/seongsu-11.jpg",
+    "seongsu-12": "assets/photos/seongsu-12.jpg",
     "hongdae-0": "assets/photos/hongdae-0.jpg",
     "hongdae-1": "assets/photos/hongdae-1.jpg",
     "hongdae-2": "assets/photos/hongdae-2.jpg",
@@ -2432,6 +2445,7 @@
     "yongsan-2": "assets/photos/yongsan-2.jpg",
     "yongsan-3": "assets/photos/yongsan-3.jpg",
     "yongsan-4": "assets/photos/yongsan-4.jpg",
+    "yongsan-5": "assets/photos/yongsan-5.jpg",
     "beomgye-0": "assets/photos/beomgye-0.jpg",
     "beomgye-1": "assets/photos/beomgye-1.jpg",
     "beomgye-2": "assets/photos/beomgye-2.jpg",
@@ -2481,7 +2495,6 @@
     "daejeon-3": "assets/photos/daejeon-3.jpg",
     "daejeon-4": "assets/photos/daejeon-4.jpg",
     "daejeon-5": "assets/photos/daejeon-5.jpg",
-    "daejeon-6": "assets/photos/daejeon-6.jpg",
     "cheonan-0": "assets/photos/cheonan-0.jpg",
     "cheonan-1": "assets/photos/cheonan-1.jpg",
     "cheonan-2": "assets/photos/cheonan-2.jpg",
